@@ -1,0 +1,82 @@
+/* Section background image */
+.testimonial-section {
+  background-image: url("/background/carousel2.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+
+/* Overlay */
+.testimonial-overlay {
+  background: rgba(0, 0, 0, 0.877);
+  padding: 40px 10px;
+  text-align: center;
+}
+
+/* Title underline (same style as other sections) */
+.section-title1 {
+  font-family: 'Bricolage Grotesque', serif;
+  font-size: 32px;
+  font-weight: 600;
+  display: inline-block;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #ff9800;
+  margin-bottom: 30px;
+  color: #ffffff;
+}
+
+/* Main box */
+.testimonial-box {
+  max-width: 1000px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Content */
+.testimonial-content {
+  flex: 1;
+  padding: 20px 40px;
+  color: #ffffff;
+}
+
+.testimonial-content p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 15px;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.testimonial-content h4 {
+  font-weight: 600;
+}
+
+/* Navigation buttons */
+.nav-btn {
+  background: none;
+  border: none;
+  font-size: 32px;
+  cursor: pointer;
+  color: #ffffff;
+}
+
+/* Tablet */
+@media (max-width: 992px) {
+  .testimonial-content {
+    padding: 20px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .testimonial-box {
+    flex-direction: column;
+  }
+
+  .nav-btn {
+    font-size: 28px;
+  }
+}

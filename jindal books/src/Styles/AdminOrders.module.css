@@ -1,0 +1,974 @@
+/* ===== PAGE WRAPPER ===== */
+.wrapper {
+  padding: 40px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  text-align: center;
+  align-items: center;
+}
+
+/* ===== TABLE CONTAINER ===== */
+.tableContainer {
+  width: 100%;
+  overflow-x: auto; /* important for small screens */
+}
+
+/* ===== TABLE ===== */
+/* ================= TABLE ================= */
+
+.table{
+
+  width:100%;
+  border-collapse:collapse;
+
+  background:#ffffff;
+
+  min-width:900px;
+
+  border-radius:10px;
+  overflow:hidden;
+
+  box-shadow:0 6px 20px rgba(0,0,0,0.12);
+
+}
+
+/* ================= HEADER ================= */
+
+.table thead{
+
+  background:linear-gradient(
+  90deg,
+  #021c3a,
+  #063b6f,
+  #0c63b3,
+  #1f8fff
+  );
+
+  color:white;
+
+}
+
+.table th{
+
+  padding:14px;
+
+  text-align:left;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  letter-spacing:0.3px;
+
+}
+
+/* ================= ROWS ================= */
+
+.table td{
+
+  padding:14px;
+
+  border-bottom:1px solid #e8edf3;
+
+  font-size:14px;
+
+  color:#333;
+
+}
+
+/* alternate rows */
+
+.table tbody tr:nth-child(even){
+
+  background:#f8fbff;
+
+}
+
+/* hover effect */
+
+.table tbody tr:hover{
+
+  background:#eaf3ff;
+
+  transform:scale(1.002);
+
+  transition:0.2s;
+
+}
+
+.invoiceLink {
+  color: #2563eb;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.invoiceLink:hover {
+  text-decoration: underline;
+}
+
+.statusSelect {
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 13px;
+}
+
+.detailsBtn {
+  padding: 6px 10px;
+  background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.detailsBtn:hover {
+  background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+}
+
+/* ===== RESPONSIVE CARD STYLE FOR SMALL SCREENS ===== */
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 20px;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+
+  .table {
+    min-width: 800px;
+  }
+}
+
+@media (max-width: 500px) {
+  .table {
+    display: block;
+    min-width: 100%;
+  }
+
+  .table thead {
+    display: none;
+  }
+
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: block;
+    margin-bottom: 15px;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 12px;
+    background: #fff;
+  }
+
+  .table td {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border: none;
+    font-size: 13px;
+  }
+
+  .table td::before {
+    content: attr(data-label);
+    font-weight: 600;
+    color: #374151;
+  }
+}
+.newRow {
+  color: #16a34a; /* green */
+  font-weight: 600;
+}
+.invoiceLink {
+  color: #143e99;
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.invoiceLink:hover {
+  text-decoration: underline;
+}
+
+.userNameLink {
+  cursor: pointer;
+  color: #143e99;   /* normal dark text */
+  font-weight: 400; /* normal weight */
+}
+
+.userNameLink:hover {
+  text-decoration: underline;
+}
+
+.userNameLink {
+  cursor: pointer;
+  color: #143e99;
+  font-weight: 500;
+}
+
+.productCell {
+  white-space: pre-line;
+  line-height: 1.4;
+  font-weight: 500;
+}
+/* ===== SAVE BUTTON ===== */
+.saveBtn {
+  padding: 6px 12px;
+  background: #16a34a; /* green */
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  min-width: 70px;
+}
+
+.saveBtn:hover {
+  background: #15803d;
+}
+
+.saveBtn:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+  color: #6b7280;
+}
+/* Mobile button full width */
+@media (max-width: 500px) {
+
+  .statusSelect {
+    width: 55%;
+  }
+
+  .saveBtn {
+    width: 40%;
+    padding: 8px;
+    font-size: 13px;
+    border-radius: 8px;
+  }
+
+  .detailsBtn {
+    width: 40%;
+    margin-top: 6px;
+  }
+
+}
+
+/* ================= FILTER SECTION ================= */
+
+.filterSection {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+/* Search Input */
+.searchInput {
+  width: 450px;
+  max-width: 90%;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+/* Date Wrapper */
+.dateWrapper {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Date Inputs */
+.dateInput {
+  padding: 8px 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+  min-width: 160px;
+}
+
+
+/* ================= TABLET ================= */
+@media (max-width: 1024px) {
+  .searchInput {
+    width: 80%;
+  }
+
+  .dateWrapper {
+    gap: 12px;
+  }
+}
+
+
+/* ================= MOBILE ================= */
+@media (max-width: 768px) {
+
+  .filterSection {
+    gap: 12px;
+  }
+
+  .searchInput {
+    width: 95%;
+  }
+
+  .dateWrapper {
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+  }
+
+  .dateInput {
+    width: 90%;
+  }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+@media (max-width: 480px) {
+
+  .searchInput {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+
+  .dateInput {
+    font-size: 13px;
+    padding: 7px 10px;
+  }
+}
+
+/* ================= CONFIRM MODAL ================= */
+
+.confirmOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+/* Modal Box */
+.confirmBox {
+  background: #ffffff;
+  padding: 30px 35px;
+  border-radius: 12px;
+  width: 420px;
+  max-width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+  animation: popupFade 0.25s ease;
+}
+
+.confirmBox p {
+  font-size: 16px;
+  font-weight: 500;
+  margin-bottom: 25px;
+  color: #111827;
+}
+
+/* Buttons */
+.confirmButtons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+/* YES BUTTON */
+.confirmYes {
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: none;
+  background: #16a34a;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.confirmYes:hover {
+  background: #15803d;
+}
+
+/* NO BUTTON */
+.confirmNo {
+  padding: 8px 20px;
+  border-radius: 6px;
+  border: none;
+  background: #ef4444;
+  color: #fff;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.confirmNo:hover {
+  background: #dc2626;
+}
+
+/* ================= ANIMATION ================= */
+
+@keyframes popupFade {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width: 768px) {
+
+  .confirmBox {
+    width: 90%;
+    padding: 25px 20px;
+  }
+
+  .confirmBox p {
+    font-size: 15px;
+  }
+
+  .confirmYes,
+  .confirmNo {
+    padding: 8px 18px;
+    font-size: 13px;
+  }
+
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 480px) {
+
+  .confirmBox {
+    width: 95%;
+    padding: 22px 18px;
+  }
+
+  .confirmBox p {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .confirmButtons {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .confirmYes,
+  .confirmNo {
+    width: 100%;
+    padding: 10px;
+    font-size: 14px;
+  }
+
+}
+
+/* ===== VIEW ALL ORDERS BUTTON ===== */
+
+.viewOrdersBtn{
+margin-left:10px;
+padding:4px 10px;
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+font-size:12px;
+}
+
+.viewOrdersBtn:hover{
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width:768px){
+
+.viewOrdersBtn{
+margin-top:5px;
+display:block;
+width:120px;
+font-size:11px;
+padding:6px;
+}
+
+}
+
+/* ===== SMALL MOBILE ===== */
+
+@media (max-width:480px){
+
+.viewOrdersBtn{
+width:100%;
+margin-top:6px;
+font-size:12px;
+}
+
+}
+
+
+/* ================= SUMMARY CARDS ================= */
+
+.summaryContainer{
+
+display:flex;
+gap:25px;
+justify-content:center;
+margin-top:30px;
+flex-wrap:wrap;
+
+}
+
+.summaryCard{
+
+background:white;
+padding:30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+text-align:center;
+min-width:220px;
+transition:0.3s;
+
+}
+
+.summaryCard:hover{
+
+transform:translateY(-4px);
+box-shadow:0 8px 20px rgba(0,0,0,0.12);
+
+}
+
+.summaryCard h3{
+
+font-size:18px;
+color:#6b7280;
+margin-bottom:10px;
+
+}
+
+.summaryCard p{
+
+font-size:32px;
+font-weight:700;
+color:#16a34a;
+
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:900px){
+
+.summaryCard{
+
+min-width:180px;
+padding:25px;
+
+}
+
+.summaryCard p{
+
+font-size:26px;
+
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+.summaryContainer{
+
+flex-direction:column;
+align-items:center;
+
+}
+
+.summaryCard{
+
+width:100%;
+max-width:320px;
+
+}
+
+.summaryCard p{
+
+font-size:24px;
+
+}
+
+
+}
+
+/* ===== TODAY INVOICE TABLE TITLE ===== */
+
+.tableTitle{
+text-align:center;
+font-size:22px;
+margin:40px 0 15px;
+font-weight:600;
+}
+
+/* ===== RESPONSIVE FIX ===== */
+
+.tableContainer{
+width:100%;
+overflow-x:auto;
+margin-top:20px;
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.tableTitle{
+font-size:20px;
+}
+
+}
+
+/* ===== SMALL MOBILE ===== */
+
+@media(max-width:480px){
+
+.tableTitle{
+font-size:18px;
+}
+
+}
+
+/* ================= INVOICE SUMMARY BOX ================= */
+
+.invoiceSummaryBox{
+
+background:white;
+padding:20px 30px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.08);
+margin-bottom:20px;
+width:260px;
+text-align:center;
+
+}
+
+.invoiceSummaryBox h3{
+
+font-size:16px;
+color:#6b7280;
+margin-bottom:6px;
+
+}
+
+.invoiceSummaryBox p{
+
+font-size:28px;
+font-weight:700;
+color:#16a34a;
+
+}
+
+/* ===== TABLET ===== */
+
+@media(max-width:900px){
+
+.invoiceSummaryBox{
+
+width:220px;
+padding:18px;
+
+}
+
+.invoiceSummaryBox p{
+
+font-size:24px;
+
+}
+
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:600px){
+
+.invoiceSummaryBox{
+
+width:100%;
+max-width:320px;
+margin:auto;
+margin-bottom:20px;
+
+}
+
+}
+
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+
+margin-bottom:15px;   /* reduced gap below title */
+}
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+
+position:absolute;
+left:60px;
+
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+
+color:white;
+
+border:none;
+border-radius:10px;
+
+padding:10px 20px;   /* bigger button */
+
+font-size:16px;
+font-weight:500;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+
+transition:0.25s;
+
+}
+
+.backBtn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.18);
+
+}
+
+/* ===== BACK ARROW ===== */
+
+.backArrow{
+
+position:absolute;
+left:25px;
+
+font-size:22px;
+
+cursor:pointer;
+
+color:#1d4ed8;
+
+transition:0.2s;
+
+}
+
+.backArrow:hover{
+transform:translateX(-3px);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.titleRow{
+flex-direction:column;
+gap:6px;              /* small gap between title and button */
+margin-top:5px;       /* reduce top spacing */
+}
+
+.backBtn{
+
+position:static;
+
+padding:6px 14px;
+
+font-size:13px;
+
+}
+
+.backArrow{
+
+position:static;
+
+font-size:18px;
+
+margin-right:5px;
+
+}
+
+}
+/* ===== MOBILE GAP FIX ===== */
+
+@media(max-width:768px){
+
+.title{
+margin-bottom:6px;   /* reduce space below title */
+}
+
+.titleRow{
+gap:4px;             /* small gap between arrow & button */
+margin-bottom:6px;   /* reduce extra spacing */
+}
+
+.backBtn{
+margin-top:0;
+}
+
+.backArrow{
+margin-bottom:0;
+}
+
+}
+
+/* ===== MOBILE FILTER LAYOUT FIX ===== */
+
+@media (max-width:768px){
+
+/* parent container that holds card + filters */
+.wrapper > div{
+flex-direction:column;
+align-items:stretch;
+}
+
+/* SEARCH BAR FIRST */
+.filterSection{
+order:-1;
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:stretch;
+gap:10px;
+}
+
+/* full width search */
+.searchInput{
+width:100%;
+max-width:100%;
+}
+
+/* DATE ROW */
+.dateWrapper{
+display:flex;
+gap:10px;
+width:100%;
+}
+
+.dateInput{
+flex:1;
+}
+
+}
+/* ===== MOBILE BACK BUTTON CENTER FIX ===== */
+
+/* ===== FINAL MOBILE BACK BUTTON FIX ===== */
+
+@media (max-width:768px){
+
+.titleRow{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:6px;
+margin-bottom:10px;
+}
+
+/* arrow centered */
+.backArrow{
+position:static !important;
+display:block;
+font-size:18px;
+text-align:center;
+margin:0;
+}
+
+/* button centered + smaller */
+.backBtn{
+position:static !important;
+display:block;
+padding:6px 16px;
+font-size:13px;
+width:auto;
+min-width:90px;
+text-align:center;
+margin:0 auto;
+}
+
+}
+
+.productCell{
+  white-space: pre-line;
+}
+
+.confirmBox input,
+.confirmBox textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;   /* ✅ spacing between inputs */
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+
+.confirmButtons {
+  margin-top: 15px;  /* ✅ space above buttons */
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.trackBtn {
+  background: #2563eb;
+  color: white;
+  padding: 6px 10px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.trackBtn:hover {
+  background: #1d4ed8;
+}

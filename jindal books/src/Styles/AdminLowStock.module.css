@@ -1,0 +1,559 @@
+/* ================= PAGE WRAPPER ================= */
+
+.pageWrapper{
+padding:40px 70px;
+background:#f4f6f9;
+min-height:100vh;
+}
+/* ================= TITLE ================= */
+
+.pageTitle{
+font-size:32px;
+font-weight:700;
+margin-bottom:30px;
+color:#111827;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+/* ================= CONTAINER ================= */
+
+.stockContainer{
+
+padding:0;
+
+background:transparent;
+
+border-radius:0;
+
+box-shadow:none;
+
+overflow-x:auto;
+
+}
+
+/* ================= TABLE ================= */
+/* ================= TABLE ================= */
+
+.lowStockTable{
+
+width:100%;
+border-collapse:collapse;
+
+background:#ffffff;
+
+min-width:650px;
+
+border-radius:10px;
+overflow:hidden;
+
+box-shadow:0 6px 20px rgba(0,0,0,0.12);
+
+}
+
+/* ================= HEADER ================= */
+
+.lowStockTable thead{
+
+background:linear-gradient(
+90deg,
+#021c3a,
+#063b6f,
+#0c63b3,
+#1f8fff
+);
+
+color:white;
+
+}
+
+.lowStockTable th{
+
+padding:14px 16px;
+
+font-size:14px;
+
+font-weight:600;
+
+text-align:left;
+
+letter-spacing:0.3px;
+
+}
+
+/* ================= ROWS ================= */
+
+.lowStockTable td{
+
+padding:14px 16px;
+
+border-bottom:1px solid #e8edf3;
+
+font-size:14px;
+
+color:#333;
+
+}
+
+
+/* Highlight SR row on mobile */
+
+@media (max-width:600px){
+
+.lowStockTable td[data-label="Sr."]{
+
+
+color:white;
+
+padding:10px 12px;
+
+border-radius:6px;
+
+margin-bottom:6px;
+
+}
+
+.lowStockTable td[data-label="Sr."]::before{
+
+color:#cbd5e1;
+
+}
+
+}
+/* alternate rows */
+
+.lowStockTable tbody tr:nth-child(even){
+
+background:#f8fbff;
+
+}
+
+/* hover */
+
+.lowStockTable tbody tr:hover{
+
+background:#eaf3ff;
+
+transition:0.2s;
+
+}
+/* ================= INPUT ================= */
+
+.lowStockTable input{
+width:80px;
+padding:6px 8px;
+border:1px solid #d1d5db;
+border-radius:6px;
+font-size:14px;
+outline:none;
+transition:0.2s;
+}
+
+.lowStockTable input:focus{
+border-color:#f19124;
+box-shadow:0 0 0 2px rgba(37,99,235,0.2);
+}
+
+/* ================= BUTTON ================= */
+
+.lowStockTable button{
+padding:7px 14px;
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+color:white;
+border:none;
+border-radius:6px;
+font-size:13px;
+cursor:pointer;
+transition:0.25s;
+}
+
+.lowStockTable button:hover{
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+transform:translateY(-1px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablets */
+
+@media(max-width:900px){
+
+.pageWrapper{
+padding:50px 30px;
+}
+
+.pageTitle{
+font-size:26px;
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+.pageWrapper{
+padding:40px 18px;
+}
+
+.pageTitle{
+font-size:22px;
+}
+
+.lowStockTable th,
+.lowStockTable td{
+padding:10px 12px;
+font-size:13px;
+}
+
+.lowStockTable input{
+width:65px;
+}
+
+}
+
+/* Small Mobile */
+
+@media(max-width:420px){
+
+.pageTitle{
+font-size:20px;
+}
+
+.lowStockTable{
+min-width:550px;
+}
+
+}
+
+
+/* ===== CONFIRM OVERLAY ===== */
+
+.confirmOverlay{
+
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+
+background:rgba(0,0,0,0.45);
+
+display:flex;
+align-items:center;
+justify-content:center;
+
+z-index:9999;
+
+}
+
+/* ===== BOX ===== */
+
+.confirmBox{
+
+background:white;
+padding:30px;
+
+border-radius:12px;
+
+width:90%;
+max-width:420px;
+
+text-align:center;
+
+box-shadow:0 10px 40px rgba(0,0,0,0.25);
+
+}
+
+.confirmBox p{
+
+font-size:16px;
+margin-bottom:20px;
+font-weight:500;
+
+}
+
+/* ===== BUTTONS ===== */
+
+.confirmButtons{
+
+display:flex;
+justify-content:center;
+gap:15px;
+
+}
+
+.confirmYes{
+
+background:#2563eb;
+color:white;
+border:none;
+padding:8px 20px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+.confirmYes:hover{
+
+background:#1e40af;
+
+}
+
+.confirmNo{
+
+background:#ef4444;
+color:white;
+border:none;
+padding:8px 20px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+.confirmNo:hover{
+
+background:#b91c1c;
+
+}
+
+/* ===== RESPONSIVE ===== */
+
+@media (max-width:768px){
+
+.confirmBox{
+
+padding:22px;
+
+}
+
+.confirmBox p{
+
+font-size:14px;
+
+}
+
+.confirmButtons{
+
+flex-direction:column;
+
+}
+
+.confirmYes,
+.confirmNo{
+
+width:100%;
+
+}
+
+}
+
+.searchBar{
+
+display:flex;
+gap:15px;
+margin-bottom:20px;
+flex-wrap:wrap;
+
+}
+
+.searchBar input{
+
+padding:8px 12px;
+border:1px solid #ccc;
+border-radius:6px;
+
+}
+
+.searchBar button{
+
+background:#2563eb;
+color:white;
+border:none;
+padding:8px 16px;
+border-radius:6px;
+cursor:pointer;
+
+}
+
+.searchBar button:hover{
+
+background:#1d4ed8;
+
+}
+
+/* ================= MOBILE CARD VIEW ================= */
+
+@media (max-width:600px){
+
+.lowStockTable{
+display:block;
+min-width:100%;
+}
+
+.lowStockTable thead{
+display:none;
+}
+
+.lowStockTable tbody{
+display:block;
+}
+
+.lowStockTable tr{
+display:block;
+margin-bottom:15px;
+background:white;
+border-radius:10px;
+padding:14px;
+box-shadow:0 4px 12px rgba(0,0,0,0.08);
+}
+
+.lowStockTable td{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+padding:8px 0;
+flex-wrap:wrap;
+}
+
+.lowStockTable td:nth-child(2){
+word-break:break-word;
+max-width:180px;
+}
+
+.lowStockTable td::before{
+content:attr(data-label);
+font-weight:600;
+color:#374151;
+}
+
+.lowStockTable input{
+width:70px;
+}
+
+.lowStockTable button{
+width:90px;
+}
+
+}
+
+/* ===== SEARCH WRAPPER ===== */
+
+.searchWrapper{
+display:flex;
+justify-content:center;
+margin-bottom:20px;
+}
+
+.searchBar{
+width:100%;
+max-width:420px;
+display:flex;
+justify-content:center;
+}
+.searchBar input{
+width:100%;
+padding:10px 14px;
+border-radius:8px;
+border:0.5px solid #d1d5db;
+font-size:14px;
+outline:none;
+}
+
+.searchBar input:focus{
+border-color:#f35c059d;
+box-shadow:0 0 0 2px rgba(249,115,22,0.2);
+}
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+margin-bottom:25px;
+}
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+
+position:absolute;
+left:60px;
+
+background:linear-gradient(
+90deg,
+#3eb0c7,
+#093752
+);
+
+color:white;
+border:none;
+border-radius:10px;
+
+padding:10px 20px;
+font-size:15px;
+font-weight:500;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+transition:0.25s;
+
+}
+
+.backBtn:hover{
+transform:translateY(-2px);
+box-shadow:0 10px 20px rgba(0,0,0,0.18);
+}
+
+/* ===== BACK ARROW ===== */
+
+.backArrow{
+
+position:absolute;
+left:25px;
+
+font-size:22px;
+cursor:pointer;
+color:#1d4ed8;
+
+}
+
+.backArrow:hover{
+transform:translateX(-3px);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.titleRow{
+flex-direction:column;
+gap:6px;
+margin-bottom:15px;
+}
+
+.backBtn{
+position:static;
+padding:6px 16px;
+font-size:13px;
+}
+
+.backArrow{
+position:static;
+font-size:18px;
+margin-right:5px;
+}
+
+}

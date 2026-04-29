@@ -1,0 +1,1445 @@
+/* ================= RESET ================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+}
+
+.logo a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #0e4752;
+  text-decoration: none;
+  font-family: 'Bricolage Grotesque', serif;
+}
+.dropdownUser {
+  font-weight: 300;
+  padding: 8px 12px;
+  border-bottom: 1px solid #f5f5f5;
+  background: #07313a;
+  color: #f5f5f5;
+}
+
+.logoutBtn {
+  background: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  cursor: pointer;
+  color: #ff0000;
+  font-weight: 600;
+}
+
+.logoutBtn:hover {
+ background: #102b3b1f;
+}
+
+/* ================= MAIN NAV ================= */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;   /* 🔥 REMOVE TOP-BOTTOM PADDING */
+  height: 70px;      /* proper fixed height */
+  background: white;
+  border-top: 2px solid #08333b;
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+}
+
+/* LOGO */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 160px;
+}
+
+.logo img {
+  margin-top: 10px;
+  width: 70px;        /* increase size */
+  height: 70px;       /* same height */
+  object-fit: contain;
+}
+
+.logo span {
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* SEARCH */
+.searchBox {
+  flex: 1;
+  max-width: 420px;
+  display: flex;
+  align-items: center;
+  border-radius: 40px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #0e4752;
+}
+
+.searchBox input {
+  flex: 1;
+  padding: 12px 16px;
+  border: none;
+  outline: none;
+  min-width: 0;
+}
+
+.searchBox select {
+  border: none;
+  padding: 12px;
+  background: #fff;
+   border: 1px solid #0e4752;
+   border-radius: 20px;
+
+}
+
+.searchBox button {
+  background: #0e4752;
+  border: none;
+  width: 56px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.searchBox button img {
+  width: 18px;
+}
+
+/* ACTION ICONS (DESKTOP) */
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 120px;
+}
+
+.actions img {
+  width: 22px;
+  height: 22px;
+  cursor: pointer;
+}
+
+/* CART */
+.cart {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.cart span {
+  position: absolute;
+  top: -6px;
+  right: -8px;
+  background: #0e4752;
+  color: #f5f5f5;
+  font-size: 11px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ================= MENU BAR ================= */
+.menuBar {
+  font-family: 'Bricolage Grotesque', serif;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 60px;
+  background:linear-gradient(
+90deg,
+#f7d47d,
+#f3bd34,
+#f89829
+);
+  position: sticky;
+  top: 70px;   /* 🔥 SAME as navbar height */
+  z-index: 9999;
+  border-bottom: 2px solid rgb(6, 29, 58);
+}
+
+/* LEFT GROUP */
+.menuLeft {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+/* CATEGORY BUTTON */
+.categoryBtn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #0e4752;
+  color: #FFFAFA;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-family: 'Bricolage Grotesque', serif;
+  font-size: 15px;
+}
+
+.categoryBtn img {
+  width: 18px;
+}
+
+/* CATEGORY MENU */
+.categoryMenu {
+  position: absolute;
+  top: 110%;
+  left: 0;
+  width: 280px;
+  background: #0e4752;
+  color: #FFFAFA;
+  z-index: 99999;
+
+  max-height: 70vh;          /* 🔥 IMPORTANT */
+  overflow-y: auto;          /* 🔥 SCROLL ENABLE */
+  border-radius: 8px;
+  box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+}
+.categoryMenu::-webkit-scrollbar {
+  width: 3px;   /* 🔥 thinner */
+}
+.categoryClose{
+  position:absolute;
+  top:10px;
+  right:14px;
+
+  background:none;
+  border:none;
+
+  color:#FFFAFA;
+  font-size:24px;
+  font-weight:bold;
+
+  cursor:pointer;
+
+  display:none;
+}
+
+/* SHOW ONLY ON MOBILE */
+@media (max-width:1024px){
+  .categoryClose{
+    display:block;
+  }
+}
+.categoryMenu::-webkit-scrollbar-thumb {
+  background: #f3bd34;
+  border-radius: 10px;
+}
+
+.categoryMenu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+
+/* ===== CATEGORY RESPONSIVE FIX ===== */
+
+@media (max-width: 1024px) {
+  .categoryMenu {
+    width: 240px;
+    max-height: 65vh;
+  }
+}
+
+@media (max-width: 768px) {
+  .categoryMenu {
+    position: fixed;
+    top: 180px;  
+    left: 10px;
+    width: 90%;
+    max-height: 70vh;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categoryMenu {
+    width: 95%;
+    left: 2.5%;
+  }
+}
+.categoryMenu ul {
+  list-style: none;
+}
+
+.categoryMenu li {
+  padding: 12px 20px;
+  cursor: pointer;
+}
+
+.categoryMenu li:hover {
+  background: #ffffff27;
+}
+
+.categoryMenu li a {
+  color: #ffffff;
+  text-decoration: none;
+  display: block;
+}
+
+.categoryMenu li a:hover {
+  color: #fcfcfc;
+}
+
+.mobileMenu li a {
+  text-decoration: none;
+  color: #ffffff;
+  display: block;
+  width: 100%;
+}
+
+.mobileMenu li a:hover {
+  color: #f3bd34;
+}
+
+
+.menuLinks li a {
+  text-decoration: none;
+  font-weight: 50;
+  font-size: 17px;
+  transition: color 0.3s ease;
+  color: #0f0a49;  
+}
+
+
+/* Active NavLink */
+/* ================= ACTIVE MENU LINK ================= */
+
+/* Desktop menu active link */
+.menuLinks li a.active {
+color: #0f0a49;         /* Dark blue (change if you want) */
+  font-weight: 700;
+  border-bottom: 2px solid #0f0a49;
+  padding-bottom: 4px;
+}
+
+/* DESKTOP MENU */
+.menuLinks {
+  display: flex;
+  gap: 26px;
+  list-style: none;
+  white-space: nowrap;
+  
+}
+
+.menuLinks li {
+  cursor: pointer;
+}
+
+
+.menuLinks li a:hover {
+  color: #0f0a49;
+}
+
+
+/* RIGHT GROUP */
+.menuRight {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+/* SUPPORT */
+.support {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+/* HAMBURGER */
+.hamburger {
+  display: none;
+  background: #0e4752;
+  color:#FFFAFA;
+  border: none;
+  font-size: 22px;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ================= MOBILE MENU ================= */
+/* ================= MOBILE MENU FIXED ================= */
+@media (max-width: 1024px) {
+
+  .mobileMenu {
+    position: fixed;
+    top: 180px;   /* 🔥 FIX: extra space for admin notification bar */
+    left: 0;
+    width: 100%;
+    height: calc(100vh - 180px);  /* 🔥 FIX */
+    background: #0e4752;
+    z-index: 9999;
+    padding: 20px;
+    overflow-y: auto;
+  }
+
+}
+
+
+.mobileMenu ul {
+  list-style: none;
+}
+
+.mobileMenu li {
+  padding: 16px 0;
+  border-bottom: 1px solid #FFFAFA;
+  font-size: 18px;
+}
+
+/* ================= ACTIVE NAV LINK ================= */
+
+
+.menuLinks li a:global(.active) {
+  color: #0f0a49;
+  font-weight: 300;
+  border-bottom: 1px solid #0f0a49;
+  padding-bottom: 4px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* TABLET + MOBILE */
+@media (max-width: 1024px) {
+  .menuLinks,
+  .support {
+    display: none;
+  }
+
+  .hamburger {
+    display: block;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+
+  .navbar {
+    height: auto;
+    padding: 10px 16px;
+    flex-wrap: wrap;
+  }
+
+  .logo {
+    flex: 1;
+  }
+
+  .actions {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .searchBox {
+    order: 3;
+    width: 100%;
+    margin-top: 8px;
+  }
+
+  .menuBar {
+    top: 116px; /* navbar + search height */
+  }
+}
+
+/* SMALL MOBILE (IPHONE SE ETC) */
+@media (max-width: 480px) {
+  .logo span {
+    font-size: 15px;
+  }
+
+  .categoryBtn {
+    padding: 10px 14px;
+    font-size: 13px;
+  }
+
+  .hamburger {
+    padding: 8px 12px;
+  }
+ 
+}
+
+
+.userMenu {
+  position: relative;
+  
+  
+}
+
+.loginDropdown {
+  position: absolute;
+  top: 30px;
+  right: 0;
+  background: #FFFAFA;
+  border: 1px solid #222f3638;
+  border-radius: 5px;
+  width: 200px;
+  z-index: 9999;
+}
+
+.loginDropdown a {
+  display: block;
+  padding: 10px;
+  text-decoration: none;
+  color: #021c20;
+  font-size: 14px;
+
+}
+
+.loginDropdown a:hover {
+  background: #102b3b1f;
+  color: rgb(0, 0, 0);
+}
+
+
+.userMenu {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.userName {
+  font-size: 14px;
+  font-weight: 500;
+  color: #000000;
+  white-space: nowrap;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.logoutToast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #323232;
+  color: #FFFAFA;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  z-index: 9999;
+}
+
+.logoutToast {
+  animation: fadeInOut 2.5s ease;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateY(-10px); }
+  10% { opacity: 1; transform: translateY(0); }
+  90% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+
+
+/* ================= MOBILE USER NAME FIX ================= */
+/* ================= MOBILE: USERNAME BELOW ICON ================= */
+@media (max-width: 768px) {
+  .userMenu {
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  /* user icon first */
+  .userMenu img {
+    order: 1;
+  }
+
+  /* username below icon */
+  .userName {
+    order: 2;
+    display: block;
+    font-size: 9px;
+    font-weight: 300;
+    color: #093752;
+    text-align: center;
+  }
+}
+
+/* ================= EXTRA SMALL NAVBAR FIX ================= */
+
+@media (max-width: 360px) {
+
+  .logo span {
+    font-size: 12px;
+  }
+
+  .actions {
+    gap: 8px;
+  }
+
+  .actions img {
+    width: 16px;
+    height: 16px;
+  }
+}
+/* ================= DROPDOWN ICONS ================= */
+/* ================= DROPDOWN ICON FIX (CSS MODULE SAFE) ================= */
+
+.loginDropdown a,
+.loginDropdown button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* icon wrapper */
+.ddIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  flex-shrink: 0;        /* 🔥 never move */
+}
+
+/* icon */
+.ddIcon img {
+  width: 16px;
+  height: 16px;
+}
+
+/* text */
+.ddText {
+  white-space: nowrap;  /* 🔥 prevent wrapping */
+}
+
+/* ================= MOBILE SAFETY ================= */
+@media (max-width: 480px) {
+  .loginDropdown {
+    width: 200px;
+  }
+
+  .loginDropdown a,
+  .loginDropdown button {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 360px) {
+  .loginDropdown {
+    width: 180px;
+  }
+
+  .loginDropdown a,
+  .loginDropdown button {
+    font-size: 12px;
+  }
+}
+
+.support{
+  color: #FFFAFA;
+}
+
+/* ================= MOBILE SUPPORT NUMBER ================= */
+.mobileSupport {
+  margin-top: 4px;
+  padding-top: 14px;
+}
+
+.mobileSupport a {
+  display: block;
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  color: #FFFAFA;
+  text-decoration: none;
+}
+
+.mobileSupport a:hover {
+  color: #FFFAFA;
+}
+
+
+/* ================= STICKY NAVBAR (DESKTOP + MOBILE) ================= */
+
+/* Wrapper effect using both bars */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 10000;
+}
+
+/* Second bar sticks just below navbar */
+.menuBar {
+  position: sticky; /* height of navbar */
+  z-index: 9999;
+}
+
+/* ================= STATIONERY DROPDOWN FIX ================= */
+
+
+/* ================= MODERN STATIONERY DROPDOWN ================= */
+
+.stationeryItem{
+  position:relative;
+}
+
+/* MAIN DROPDOWN */
+.stationeryDropdown{
+
+  position:absolute;
+  top:100%;
+  left:0;
+
+  min-width:150px;
+
+  background:#FFFAFA;
+  border-radius:12px;
+
+  padding:10px 0;
+
+  box-shadow:
+  0 12px 30px rgba(0,0,0,0.15);
+
+  border:1px solid #f8a9339a;
+
+  animation:dropdownFade 0.25s ease;
+font-size:14px;
+  z-index:99999;
+}
+
+/* animation */
+@keyframes dropdownFade{
+  from{
+    opacity:0;
+    transform:translateY(10px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* FIRST LEVEL ITEMS */
+.stationeryDropdown > ul > li{
+
+  padding:12px 18px;
+
+  font-weight:100;
+  color:#000000;
+
+  cursor:pointer;
+
+  transition:all 0.2s ease;
+  font-family: 'Sorts Mill Goudy', serif;
+  position:relative;
+  
+}
+
+/* hover */
+.stationeryDropdown > ul > li:hover{
+
+  background:#ecc89e60;
+
+  color:#f89829;
+}
+
+/* SECOND LEVEL DROPDOWN */
+
+.secondLevel{
+
+  position:absolute;
+  top:0;
+  left:100%;
+
+  min-width:150px;
+
+  background:#FFFAFA;
+
+  border-radius:10px;
+
+  padding:8px 0;
+
+  border:1px solid #FFFAFA;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.15);
+
+  display:none;
+}
+
+/* show second level */
+
+.stationeryDropdown > ul > li:hover .secondLevel{
+  display:block;
+  
+}
+
+/* second level items */
+
+.secondLevel li{
+
+  padding:10px 18px;
+
+  font-size:14px;
+
+  transition:all 0.2s ease;
+}
+
+.secondLevel li a{
+
+  text-decoration:none;
+  color:#333;
+
+  display:block;
+}
+
+/* hover */
+
+.secondLevel li:hover{
+
+  background:#fff3e6;
+}
+
+.secondLevel li:hover a{
+  color:#f89829;
+  
+}
+
+.stationeryDropdown ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size:17px;
+}
+
+.dropdownIcon{
+  width:12px !important;
+  height:12px !important;
+  margin-left:8px;
+  object-fit:contain;
+   filter: brightness(0);
+  
+}
+
+@media (max-width:768px){
+
+.dropdownIcon{
+  filter: brightness(0) invert(1);
+}
+
+}
+
+.stationeryItem:hover .dropdownArrow{
+  transform:rotate(180deg);
+}
+.secondLevel {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menuLinkText {
+  color: #0f0a49;
+  font-size: 17px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.menuLinkText:hover {
+  color: #0f0a49;
+}
+
+.stationeryItem:hover .dropdownIcon{
+  transform:rotate(180deg);
+  transition:0.2s;
+}
+/* ================= RESPONSIVE DROPDOWN ================= */
+
+/* ---------- LARGE SCREENS (DEFAULT) ---------- */
+/* already working — no change */
+
+
+/* ---------- TABLET (1024px and below) ---------- */
+@media (max-width: 1024px) {
+
+  .stationeryDropdown {
+    min-width: 220px;
+  }
+
+  .secondLevel {
+    min-width: 200px;
+  }
+
+  .stationeryDropdown > ul > li {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+
+  .secondLevel li {
+    padding: 10px 18px;
+    font-size: 14px;
+  }
+}
+
+
+/* ---------- MOBILE (768px and below) ---------- */
+@media (max-width: 768px) {
+
+  /* Make dropdown full width */
+  .stationeryDropdown {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    margin-top: 8px;
+    box-shadow: none;
+    border-radius: 6px;
+    color: #FFFAFA;
+  }
+
+  /* Stack second level */
+  .secondLevel {
+    position: relative;
+    left: 0;
+    top: 0;
+    display: block;
+    box-shadow: none;
+    border-radius: 6px;
+    margin-top: 5px;
+  }
+
+  .stationeryDropdown > ul > li {
+    padding: 12px 16px;
+    font-size: 15px;
+  }
+
+  .secondLevel li {
+    padding: 10px 30px;
+    font-size: 14px;
+  }
+}
+
+
+/* ---------- SMALL MOBILE (480px and below) ---------- */
+@media (max-width: 480px) {
+
+  .stationeryDropdown {
+    padding: 8px 0;
+  }
+
+  .stationeryDropdown > ul > li {
+    padding: 10px 14px;
+    font-size: 14px;
+  }
+
+  .secondLevel li {
+    padding: 8px 28px;
+    font-size: 13px;
+  }
+}
+
+
+/* ---------- EXTRA SMALL (360px and below) ---------- */
+@media (max-width: 360px) {
+
+  .stationeryDropdown > ul > li {
+    font-size: 13px;
+  }
+
+  .secondLevel li {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+/* MOBILE: Increase Stationery size */
+.stationeryItem .menuLinkText {
+  font-size: 19px !important;
+  display: block;
+  padding: 0px 0;
+ color: #FFFAFA;
+ background-color: #0e4752;
+}
+.stationeryItem .menuLinkText:hover {
+  color: #f3bd34 ;
+}
+/* When Stationery dropdown is open */
+.stationeryItem .activeMenu {
+  color: #FFFAFA !important;   /* Blue */
+  
+}
+
+}
+
+/* FIX MOBILE STATIONERY COLOR */
+@media (max-width:768px){
+
+.mobileMenu .stationeryItem span{
+  color:#FFFAFA;
+  font-size:18px;
+  display:block;
+  background-color: #0e4752;
+  border-radius: 10px;
+  padding-left: 5px;
+}
+
+.mobileMenu .stationeryItem span:hover{
+  color:#f3bd34;
+  
+}
+}
+
+/* CATEGORY STATIONERY DROPDOWN */
+
+.categoryStationeryItem {
+  position: relative;
+  cursor: pointer;
+}
+
+.categoryStationeryItem > span {
+  display: block;
+  padding: 1px 4px;
+  color: #FFFAFA;
+}
+
+.categorySubMenu {
+  background: #0e4752;
+  padding-left: 15px;
+}
+
+.categorySubMenu > li {
+  padding: 8px 0;
+  color: #FFFAFA;
+}
+
+.categorySecondLevel {
+  padding-left: 15px;
+}
+
+.categorySecondLevel li {
+  padding: 6px 0;
+}
+
+.categorySecondLevel li a {
+  color: #FFFAFA;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.categorySecondLevel li a:hover {
+  color: #f3bd34;
+}
+
+/* ================= PERFECT MOBILE NAVBAR ================= */
+
+@media (max-width: 768px) {
+
+  .searchBox input {
+    padding: 10px 14px;
+  }
+
+  .searchBox button {
+    height: 42px;
+  }
+
+  /* FIX STICKY SPACING */
+@media (max-width: 768px) {
+
+  .logo {
+    flex: 1;
+  }
+
+  .actions {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+    gap: 14px;
+  }
+
+  .searchBox {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin-top: 3px;
+  }
+
+  /* 🔥 IMPORTANT FIX */
+  .menuBar {
+    position: sticky;
+    top: 125px;   /* height of navbar with search */
+    z-index: 9999;
+  }
+}
+
+}
+
+/* ================= EXTRA SMALL PHONES ONLY ================= */
+/* ================= EXTRA SMALL PHONES ONLY ================= */
+@media (max-width: 480px) {
+
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+  }
+
+  /* ROW 1 */
+  .logo {
+    flex: 0 0 auto;
+  }
+
+  .actions {
+    flex: 0 0 auto;
+    margin-left: auto;   /* push icons to right */
+    display: flex;
+    gap: 10px;
+  }
+
+  .actions img {
+    width: 18px;
+    height: 18px;
+  }
+
+  /* ROW 2 */
+  .searchBox {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    margin-top: 1px;
+  }
+
+  /* Yellow Bar Always Visible */
+  .menuBar {
+    position: sticky;
+    top: 116px;  /* adjust if needed */
+    z-index: 9999;
+  }
+
+}
+
+@media (max-width: 360px){
+
+  .navbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 8px 12px;
+  }
+
+  /* ROW 1 */
+  .logo {
+    flex: 0 0 auto;
+  }
+
+  .actions {
+    flex: 0 0 auto;
+    margin-left: auto;   /* push icons to right */
+    display: flex;
+    gap: 5px;
+  }
+
+  .actions img {
+    width: 15px;
+    height: 15px;
+  }
+
+  /* ROW 2 */
+  .searchBox {
+    order: 3;
+    flex: 0 0 100%;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  /* Yellow Bar Always Visible */
+  .menuBar {
+    position: sticky;
+    top: 116px;  /* adjust if needed */
+    z-index: 9999;
+  }
+
+}
+/* ================= SCROLL UP SHOW BARS ================= */
+.examMenu {
+  position: relative;
+  cursor: pointer;
+}
+
+.examDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #FFFAFA;
+  padding: 10px 0;
+  border-radius: 8px;
+  min-width: 180px;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+  list-style: none;
+}
+
+.examDropdown li {
+  padding: 10px 20px;
+}
+
+.examDropdown li:hover {
+  background: #FFFAFA;
+}
+
+/* ================= MOBILE CLOSE BUTTON ================= */
+
+.mobileClose{
+  position:absolute;
+  top:12px;
+  right:16px;
+
+  background:none;
+  border:none;
+
+  color:#FFFAFA;
+  font-size:26px;
+  font-weight:bold;
+
+  cursor:pointer;
+}
+
+/* ================= LOGIN REGISTER BUTTONS ================= */
+
+.authButtons{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  margin-right:8px;
+}
+
+
+/* LOGIN */
+.loginBtn{
+  background:#f73505;
+  color:#ffffff;
+  padding:5px 12px;
+  font-size:13px;
+  border:none;           /* remove border */
+  border-radius:5px;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.loginBtn:hover{
+
+   background:#f73505;
+}
+
+/* REGISTER */
+.registerBtn{
+  background:none;
+  color:#3f2ed8;
+  padding:0;
+  font-size:14px;          /* increased font */
+  border:none;
+  text-decoration:underline; /* underline always */
+  font-weight:100;
+  cursor:pointer;
+  white-space:nowrap;
+}
+
+.registerBtn:hover{
+  color:#1707a8;   /* hover color change */
+}
+/* ================= MOBILE LOGIN REGISTER FIX ================= */
+
+@media (max-width:768px){
+
+.authButtons{
+  gap:2px;
+}
+
+.loginBtn{
+  padding:4px 10px;
+  font-size:12px;
+  border-radius:4px;
+}
+
+.registerBtn{
+  font-size:11px;
+}
+
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width:480px){
+
+.loginBtn{
+  padding:3px 8px;
+  font-size:11px;
+}
+
+.registerBtn{
+  font-size:10px;
+}
+
+}
+
+/* ================= ADMIN DASHBOARD BUTTON ================= */
+
+.dashboardBtn{
+
+  background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+
+  color:#ffffff;
+
+  border:none;
+
+  padding:10px 22px;
+
+  border-radius:6px;
+
+  font-size:14px;
+
+  font-weight:600;
+
+  cursor:pointer;
+
+  white-space:nowrap;
+
+  transition:0.3s;
+}
+
+.dashboardBtn:hover{
+
+  background:#035b74;
+
+  transform:translateY(-1px);
+
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width:1024px){
+
+  .dashboardBtn{
+    padding:8px 18px;
+    font-size:13px;
+  }
+
+}
+
+@media (max-width:768px){
+
+  .dashboardBtn{
+    padding:7px 16px;
+    font-size:12px;
+  }
+
+}
+
+@media (max-width:480px){
+
+  .dashboardBtn{
+    padding:6px 12px;
+    font-size:11px;
+  }
+
+}
+/* ================= ADMIN MOVING BELL ================= */
+
+.adminNotification{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+
+  background:#fef2f2;
+
+  padding:4px 40px; /* reduced height */
+
+  border-bottom:1px solid #fecaca;
+
+  color:#b91c1c;
+  font-weight:600;
+
+  cursor:pointer;
+
+  height:40px;       /* fixed box height */
+}
+
+/* bell animation */
+
+.bellIcon{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  animation: bellRing 6s infinite;
+  flex-shrink:0;
+}
+
+.bellIcon img{
+  width:36px;
+  height:36px;
+}
+
+/* bell ring animation */
+@keyframes bellRing{
+
+  /* MOVE FOR FIRST 3 SECONDS */
+
+  0%   { transform: rotate(0); }
+  5%   { transform: rotate(18deg); }
+  10%  { transform: rotate(-18deg); }
+  15%  { transform: rotate(14deg); }
+  20%  { transform: rotate(-14deg); }
+  25%  { transform: rotate(10deg); }
+  30%  { transform: rotate(-10deg); }
+  35%  { transform: rotate(5deg); }
+  40%  { transform: rotate(0); }
+
+  /* STOP FOR NEXT 3 SECONDS */
+
+  100% { transform: rotate(0); }
+
+}
+.adminText{
+  font-size:15px;
+}
+
+@media (max-width:768px){
+
+.adminNotification{
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+
+  gap:8px;
+
+  padding:6px 10px;
+
+  text-align:center;
+}
+
+.adminText{
+  font-size:14px;
+}
+
+}

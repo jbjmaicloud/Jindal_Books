@@ -1,0 +1,134 @@
+.services-section {
+  width: 100%;
+  display: flex;
+  min-height: 380px;
+}
+
+/* LEFT ORANGE */
+.services-left {
+  width: 40%;
+ background: linear-gradient(90deg,#fff019,#e45125);
+  color: #ffffff;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.services-left h2 {
+  font-size: 32px;
+  margin-bottom: 10px;
+  
+}
+
+.services-left .line {
+  width: 50px;
+  height: 3px;
+  background: #ffffff;
+  margin-bottom: 20px;
+}
+
+.services-left p {
+  font-size: 17px;
+  line-height: 1.7;
+  margin-bottom: 25px;
+  max-width: 350px;
+}
+
+.read-btn {
+  width: fit-content;
+  padding: 10px 22px;
+  background: #032933;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 14px;
+  border-radius: 10px;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+/* RIGHT BLUE */
+.services-right {
+  width: 60%;
+  background-image: url("/background/books.jpg");
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  background-attachment: fixed;
+  
+}
+
+.services-overlay {
+  width: 100%;
+  height: 100%;
+  background: #032933e3;
+  padding: 50px;
+  display: flex;
+  align-items: center;
+}
+
+.services-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+}
+
+.service-item {
+  color: #ffffff;
+}
+
+.service-item img {
+  width: 32px;
+  margin-bottom: 10px;
+  filter: brightness(0) invert(1);
+}
+
+
+.service-item h4 {
+  font-size: 16px;
+  margin-bottom: 8px;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.service-item p {
+  font-size: 15px;
+  line-height: 1.6;
+    font-family: 'Sorts Mill Goudy', serif;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+  .services-section {
+    flex-direction: column;
+  }
+
+  .services-left,
+  .services-right {
+    width: 100%;
+  }
+
+  .services-left {
+    padding: 40px 30px;
+  }
+
+  .services-overlay {
+    padding: 40px 30px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 576px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .services-left h2 {
+    font-size: 26px;
+  }
+
+  .service-item p {
+    font-size: 13px;
+  }
+}

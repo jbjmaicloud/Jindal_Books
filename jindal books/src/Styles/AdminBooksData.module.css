@@ -1,0 +1,358 @@
+/* ================= PAGE ================= */
+
+.wrapper{
+  padding:40px;
+  background:#f4f7fb;
+  min-height:100vh;
+}
+
+/* ================= TITLE ================= */
+
+.title{
+
+  font-size:26px;
+  margin-bottom:25px;
+
+  color:#041b35;
+
+  padding:14px 22px;
+
+  border-radius:10px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.15);
+}
+
+/* ================= TABLE WRAPPER ================= */
+
+.tableWrapper{
+  width:100%;
+  overflow-x:auto;
+
+  border-radius:10px;
+
+  box-shadow:0 6px 20px rgba(0,0,0,0.12);
+}
+
+/* ================= TABLE ================= */
+
+.table{
+
+  width:100%;
+  border-collapse:collapse;
+
+  background:#ffffff;
+
+  min-width:750px;
+
+  border-radius:10px;
+  overflow:hidden;
+}
+
+/* ================= HEADER ================= */
+
+.table thead{
+
+  background:linear-gradient(
+  90deg,
+  #042953,
+  #0c4680,
+  #197ad4,
+  #3793ee
+  );
+
+  color:white;
+}
+
+.table th{
+
+  padding:14px;
+
+  text-align:left;
+
+  font-size:15px;
+
+  font-weight:600;
+
+  letter-spacing:0.4px;
+}
+
+/* ================= ROWS ================= */
+
+.table td{
+
+  padding:14px;
+
+  border-bottom:1px solid #e8edf3;
+
+  font-size:14px;
+
+  color:#333;
+}
+
+/* alternate rows */
+
+.table tbody tr:nth-child(even){
+
+  background:#f8fbff;
+}
+
+/* hover */
+
+.table tbody tr:hover{
+
+  background:#eaf3ff;
+
+  transform:scale(1.002);
+
+  transition:0.2s;
+}
+
+/* ================= IMAGE ================= */
+
+.image{
+
+  width:55px;
+  height:70px;
+
+  object-fit:cover;
+
+  border-radius:6px;
+
+  border:1px solid #e5e5e5;
+}
+
+/* ================= BOOK LINK ================= */
+
+.bookLink{
+
+  color:#2563eb;
+
+  font-weight:500;
+
+  text-decoration:none;
+
+  cursor:pointer;
+}
+
+.bookLink:hover{
+
+  text-decoration:underline;
+
+  color:#1d4ed8;
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width:1024px){
+
+.wrapper{
+  padding:30px;
+}
+
+.title{
+  font-size:22px;
+}
+
+.table th,
+.table td{
+  padding:12px;
+}
+
+.image{
+  width:50px;
+  height:65px;
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:768px){
+
+.wrapper{
+  padding:20px;
+}
+
+.title{
+  font-size:20px;
+  padding:12px 18px;
+}
+
+.table th{
+  font-size:13px;
+}
+
+.table td{
+  font-size:13px;
+}
+
+.image{
+  width:45px;
+  height:60px;
+}
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width:480px){
+
+.wrapper{
+  padding:15px;
+}
+
+.title{
+  font-size:18px;
+}
+
+.table th,
+.table td{
+  padding:10px;
+  font-size:12px;
+}
+
+.image{
+  width:40px;
+  height:55px;
+}
+
+}
+
+/* ================= EXTRA SMALL ================= */
+
+@media (max-width:360px){
+
+.table{
+  min-width:650px;
+}
+
+.title{
+  font-size:16px;
+}
+
+}
+
+
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+
+margin-bottom:15px;   /* reduced gap below title */
+}
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+
+position:absolute;
+left:60px;
+
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+
+color:white;
+
+border:none;
+border-radius:10px;
+
+padding:10px 20px;   /* bigger button */
+
+font-size:16px;
+font-weight:500;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+
+transition:0.25s;
+
+}
+
+.backBtn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.18);
+
+}
+
+/* ===== BACK ARROW ===== */
+
+.backArrow{
+
+position:absolute;
+left:25px;
+
+font-size:22px;
+
+cursor:pointer;
+
+color:#1d4ed8;
+
+transition:0.2s;
+
+}
+
+.backArrow:hover{
+transform:translateX(-3px);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.titleRow{
+flex-direction:column;
+gap:6px;              /* small gap between title and button */
+margin-top:5px;       /* reduce top spacing */
+}
+
+.backBtn{
+
+position:static;
+
+padding:6px 14px;
+
+font-size:13px;
+
+}
+
+.backArrow{
+
+position:static;
+
+font-size:18px;
+
+margin-right:5px;
+
+}
+
+}
+/* ===== MOBILE GAP FIX ===== */
+
+@media(max-width:768px){
+
+.title{
+margin-bottom:6px;   /* reduce space below title */
+}
+
+.titleRow{
+gap:4px;             /* small gap between arrow & button */
+margin-bottom:6px;   /* reduce extra spacing */
+}
+
+.backBtn{
+margin-top:0;
+}
+
+.backArrow{
+margin-bottom:0;
+}
+
+}

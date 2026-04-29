@@ -1,0 +1,180 @@
+/* ================= COMMON PAGE WRAPPER ================= */
+
+.pageWrapper {
+  padding: 60px 80px;
+  background: #f4f6f9;
+  min-height: 100vh;
+}
+
+.pageTitle {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 30px;
+  color: #111827;
+}
+
+/* ================= SALES PAGE ================= */
+
+.salesCard {
+  background: linear-gradient(135deg, #14b8a6, #0f766e);
+  padding: 40px;
+  border-radius: 20px;
+  color: white;
+  font-size: 32px;
+  font-weight: 600;
+  text-align: center;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= RECENT ORDERS ================= */
+
+.ordersContainer {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.orderCard {
+  padding: 18px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.orderCard:last-child {
+  border-bottom: none;
+}
+
+.orderInvoice {
+  font-weight: 600;
+  color: #2563eb;
+}
+
+.orderAmount {
+  color: #059669;
+  font-weight: 600;
+}
+
+/* ================= LOW STOCK PAGE ================= */
+
+.stockContainer {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+}
+
+.stockRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+  padding: 15px;
+  border-radius: 12px;
+  background: #f9fafb;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stockName {
+  font-weight: 600;
+  flex: 1;
+}
+
+.stockInput {
+  width: 90px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 14px;
+}
+
+.saveBtn {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  background: linear-gradient(135deg, #2563eb, #1e40af);
+  color: white;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.saveBtn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Large Tablets */
+@media (max-width: 1024px) {
+  .pageWrapper {
+    padding: 50px 40px;
+  }
+}
+
+/* Tablets */
+@media (max-width: 768px) {
+  .pageWrapper {
+    padding: 40px 20px;
+  }
+
+  .pageTitle {
+    font-size: 26px;
+  }
+
+  .salesCard {
+    font-size: 26px;
+    padding: 30px;
+  }
+
+  .ordersContainer,
+  .stockContainer {
+    padding: 20px;
+  }
+
+  .stockRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .stockInput {
+    width: 100%;
+  }
+
+  .saveBtn {
+    width: 100%;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .pageWrapper {
+    padding: 30px 15px;
+  }
+
+  .pageTitle {
+    font-size: 22px;
+  }
+
+  .salesCard {
+    font-size: 22px;
+    padding: 25px;
+  }
+
+  .orderCard {
+    font-size: 14px;
+  }
+
+  .stockName {
+    font-size: 14px;
+  }
+}
+
+/* Extra Small Devices */
+@media (max-width: 360px) {
+  .salesCard {
+    font-size: 18px;
+  }
+}
+

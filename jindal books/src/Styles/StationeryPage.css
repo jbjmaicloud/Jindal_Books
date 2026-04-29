@@ -1,0 +1,447 @@
+/* ================= STATIONERY DROPDOWN ================= */
+
+.stationeryItem {
+  position: relative;
+  cursor: pointer;
+}
+
+/* FIRST DROPDOWN */
+.stationeryDropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  min-width: 220px;
+  border-radius: 6px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  padding: 10px 0;
+  z-index: 9999;
+  animation: fadeDown 0.25s ease;
+}
+
+.stationeryDropdown ul {
+  list-style: none;
+}
+
+.stationeryDropdown > ul > li {
+  padding: 10px 18px;
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  white-space: nowrap;
+}
+
+.stationeryDropdown > ul > li:hover {
+  background: #f5f5f5;
+}
+
+/* SECOND LEVEL DROPDOWN */
+.secondLevel {
+  position: absolute;
+  top: 0;
+  left: 100%;
+  background: white;
+  min-width: 200px;
+  border-radius: 6px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  padding: 10px 0;
+  display: none;
+}
+
+.stationeryDropdown > ul > li:hover .secondLevel {
+  display: block;
+}
+
+.secondLevel li {
+  padding: 10px 18px;
+}
+
+.secondLevel li a {
+  text-decoration: none;
+  color: #333;
+  font-size: 14px;
+  display: block;
+}
+
+.secondLevel li:hover {
+  background: #f59b15;
+}
+
+.secondLevel li:hover a {
+  color: white;
+}
+
+/* ANIMATION */
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 1024px) {
+
+  .stationeryDropdown {
+    min-width: 200px;
+  }
+
+  .secondLevel {
+    min-width: 180px;
+  }
+}
+@media (max-width: 768px) {
+
+  .stationeryDropdown {
+    position: static;
+    box-shadow: none;
+    background: transparent;
+    padding: 0;
+  }
+
+  .stationeryDropdown > ul > li {
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    color: white;
+  }
+
+  .secondLevel {
+    position: static;
+    display: block;
+    box-shadow: none;
+    background: transparent;
+    padding-left: 15px;
+  }
+
+  .secondLevel li {
+    padding: 10px 0;
+  }
+
+  .secondLevel li a {
+    color: white;
+    font-size: 14px;
+  }
+
+  .secondLevel li:hover {
+    background: transparent;
+  }
+}
+.stationeryDropdown > ul > li::after {
+  content: "›";
+  position: absolute;
+  right: 15px;
+  font-size: 16px;
+  color: #888;
+}
+
+.productCard {
+  background: #fff;
+  border-radius: 12px;
+  padding: 15px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  transition: 0.3s ease;
+}
+
+.productCard:hover {
+  transform: translateY(-5px);
+}
+
+.imageBox {
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.imageBox img {
+  width: 100%;
+  max-height: 180px;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+/* IMAGE ZOOM EFFECT ON CARD HOVER */
+.productCard:hover .imageBox img {
+  transform: scale(1.12);
+}
+
+.discountBadge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background: #ff3d3d;
+  color: #fff;
+  font-size: 12px;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.priceSection {
+  margin-top: 10px;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.oldPrice {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 14px;
+}
+
+.newPrice {
+  font-size: 18px;
+  font-weight: 700;
+  color: #044747;
+}
+
+/* GRID */
+.productsGrid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 20px;
+}
+
+/* Tablet */
+@media (max-width:1024px){
+  .productsGrid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+
+/* Mobile */
+@media (max-width:768px){
+  .productsGrid {
+    grid-template-columns: repeat(2,1fr);
+  }
+}
+
+/* Small Mobile */
+@media (max-width:480px){
+  .productsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .imageBox img {
+    max-height: 150px;
+  }
+}
+
+.priceSection {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.oldPrice {
+  text-decoration: line-through;
+  color: #888;
+  font-size: 14px;
+}
+
+.newPrice {
+  font-size: 18px;
+  font-weight: 700;
+  color: #111;
+}
+
+.discountTag {
+  background: #ff3b3b;
+  color: white;
+  font-size: 12px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .newPrice {
+    font-size: 16px;
+  }
+
+  .oldPrice {
+    font-size: 12px;
+  }
+
+  .discountTag {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+}
+
+/* ================= PAGE WRAPPER ================= */
+.stationeryPage {
+  padding: 0 20px;
+}
+
+/* ================= BRAND ROW ================= */
+.brandRow {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin: 40px 0 20px 0;
+}
+
+/* ================= BRAND BUTTON ================= */
+.brandBtn {
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: #f59b15;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+}
+
+.brandBtn:hover {
+  background: #044747;
+  transform: translateY(-2px);
+}
+
+.brandBtn.active {
+  background: #a9b4b4;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Large Tablet */
+@media (max-width: 1024px) {
+  .brandRow {
+    gap: 10px;
+    margin: 30px 0 15px 0;
+  }
+
+  .brandBtn {
+    font-size: 13px;
+    padding: 7px 16px;
+  }
+}
+
+/* Tablet */
+@media (max-width: 768px) {
+
+  .stationeryPage {
+    padding: 0 12px;
+  }
+
+  .brandRow {
+    justify-content: flex-start;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 10px;
+  }
+
+  .brandRow::-webkit-scrollbar {
+    display: none;
+  }
+
+  .brandBtn {
+    font-size: 13px;
+    padding: 6px 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .brandBtn {
+    font-size: 12px;
+    padding: 5px 12px;
+  }
+}
+
+
+/* ================= PAGE WRAPPER ================= */
+.stationeryPage {
+  padding: 20px 5%;
+}
+
+/* ================= BRAND ROW ================= */
+.brandRow {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 30px 0;
+}
+
+/* BRAND BUTTON */
+.brandBtn {
+  padding: 8px 18px;
+  border-radius: 25px;
+  background: #f59b15;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 500;
+  transition: 0.3s ease;
+}
+
+.brandBtn:hover {
+  background: #044747;
+}
+
+/* ACTIVE BUTTON */
+.brandBtn.active {
+  background: #044747;
+}
+
+/* ================= BRAND TAG INSIDE CARD ================= */
+.brandTag {
+  background: #f2f2f2;
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.categoryTag {
+  background: #f2f2f2;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* ================= RESPONSIVE ================= */
+
+/* Tablet */
+@media (max-width: 1024px) {
+  .brandBtn {
+    padding: 7px 15px;
+    font-size: 13px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .stationeryPage {
+    padding: 20px 4%;
+  }
+
+  .brandRow {
+    gap: 8px;
+  }
+
+  .brandBtn {
+    font-size: 12px;
+    padding: 6px 14px;
+  }
+}
+
+/* Small Mobile */
+@media (max-width: 480px) {
+  .brandRow {
+    flex-direction: row;
+    justify-content: center;
+  }
+
+  .brandBtn {
+    font-size: 11px;
+    padding: 5px 12px;
+  }
+}

@@ -1,0 +1,420 @@
+.wrapper {
+  padding: 40px 60px;
+  background: #f1f3f6;
+  min-height: 80vh;
+}
+
+.title {
+  margin-bottom: 25px;
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.empty {
+  font-size: 18px;
+  color: gray;
+}
+
+/* ================= ORDER CARD ================= */
+
+.orderCard {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 25px;
+  margin-bottom: 20px;
+  transition: 0.3s;
+  border: 1px solid #eee;
+}
+
+.orderCard:hover {
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* ================= LEFT SECTION ================= */
+
+.left {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  flex: 1;
+  min-width: 0;
+}
+
+/* ================= IMAGE ================= */
+
+.imageBox {
+  width: 120px;
+  height: 120px;
+  border: 1px solid #eee;
+  border-radius: 8px;
+  background: #f8fafc;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.imageBox img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* ================= PRODUCT DETAILS ================= */
+
+.details {
+  max-width: 420px;   /* controls title width */
+  word-wrap: break-word;
+}
+
+.details h4 {
+  font-size: 16px;
+  font-weight: 100;
+  margin-bottom: 6px;
+  color: #000000;
+
+  line-height: 1.4;
+  white-space: normal;     /* allow next line */
+  word-break: break-word;  /* break long words */
+}
+
+.details p {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+/* ================= RIGHT SECTION ================= */
+
+.right {
+  width: 260px;
+  text-align: left;
+}
+
+.status {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.orderDate {
+  font-size: 13px;
+  color: #6b7280;
+  margin-bottom: 6px;
+}
+
+.deliveryText {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.price {
+  font-weight: 600;
+  font-size: 15px;
+  margin-top: 6px;
+}
+
+/* ================= LINKS ================= */
+
+.link {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: none;
+  color: #2874f0;
+  font-weight: 500;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* ================= CANCEL SELECT ================= */
+
+select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  margin-top: 5px;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 900px) {
+
+  .wrapper {
+    padding: 20px;
+  }
+
+  .orderCard {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .left {
+    width: 100%;
+  }
+
+  .right {
+    width: 100%;
+  }
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width: 600px) {
+
+  .orderCard {
+    padding: 16px;
+  }
+
+  .left {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .imageBox {
+    width: 160px;
+    height: 160px;
+  }
+
+  .details h4 {
+    font-size: 16px;
+    -webkit-line-clamp: 3;
+  }
+
+  .right {
+    text-align: left;
+  }
+
+}
+
+/* ACTION BUTTONS */
+
+.orderActions{
+display:flex;
+gap:14px;
+margin-top:8px;
+flex-wrap:wrap;
+}
+
+.orderActions a{
+font-size:14px;
+color:#2874f0;
+font-weight:500;
+text-decoration:none;
+}
+
+.orderActions a:hover{
+text-decoration:underline;
+}
+.orderActions{
+justify-content:center;
+}
+
+
+
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+
+margin-bottom:15px;   /* reduced gap below title */
+}
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+
+position:absolute;
+left:60px;
+
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+
+color:white;
+
+border:none;
+border-radius:10px;
+
+padding:10px 20px;   /* bigger button */
+
+font-size:16px;
+font-weight:500;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+
+transition:0.25s;
+
+}
+
+.backBtn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.18);
+
+}
+
+/* ===== BACK ARROW ===== */
+
+.backArrow{
+
+position:absolute;
+left:25px;
+
+font-size:22px;
+
+cursor:pointer;
+
+color:#1d4ed8;
+
+transition:0.2s;
+
+}
+
+.backArrow:hover{
+transform:translateX(-3px);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.titleRow{
+flex-direction:column;
+gap:6px;              /* small gap between title and button */
+margin-top:5px;       /* reduce top spacing */
+}
+
+.backBtn{
+
+position:static;
+
+padding:6px 14px;
+
+font-size:13px;
+
+}
+
+.backArrow{
+
+position:static;
+
+font-size:18px;
+
+margin-right:5px;
+
+}
+
+}
+/* ===== MOBILE GAP FIX ===== */
+
+@media(max-width:768px){
+
+.title{
+margin-bottom:6px;   /* reduce space below title */
+}
+
+.titleRow{
+gap:4px;             /* small gap between arrow & button */
+margin-bottom:6px;   /* reduce extra spacing */
+}
+
+.backBtn{
+margin-top:0;
+}
+
+.backArrow{
+margin-bottom:0;
+}
+
+}
+
+/* ===== MOBILE FILTER LAYOUT FIX ===== */
+
+@media (max-width:768px){
+
+/* parent container that holds card + filters */
+.wrapper > div{
+flex-direction:column;
+align-items:stretch;
+}
+
+/* SEARCH BAR FIRST */
+.filterSection{
+order:-1;
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:stretch;
+gap:10px;
+}
+
+/* full width search */
+.searchInput{
+width:100%;
+max-width:100%;
+}
+
+/* DATE ROW */
+.dateWrapper{
+display:flex;
+gap:10px;
+width:100%;
+}
+
+.dateInput{
+flex:1;
+}
+
+}
+/* ===== MOBILE BACK BUTTON CENTER FIX ===== */
+
+/* ===== FINAL MOBILE BACK BUTTON FIX ===== */
+
+@media (max-width:768px){
+
+.titleRow{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+gap:6px;
+margin-bottom:10px;
+}
+
+/* arrow centered */
+.backArrow{
+position:static !important;
+display:block;
+font-size:18px;
+text-align:center;
+margin:0;
+}
+
+/* button centered + smaller */
+.backBtn{
+position:static !important;
+display:block;
+padding:6px 16px;
+font-size:13px;
+width:auto;
+min-width:90px;
+text-align:center;
+margin:0 auto;
+}
+
+}

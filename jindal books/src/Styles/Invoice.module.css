@@ -1,0 +1,632 @@
+.page {
+  background: #f1f1f1;
+  padding: 20px;
+}
+
+/* MAIN INVOICE */
+.invoice {
+  max-width: 900px;
+  margin: auto;
+  background: #fff;
+  border-left: 20px solid #b6d400;
+  border-right: 20px solid #b6d400;
+  border-top: 20px solid #b6d400;
+  border-bottom: 20px solid #b6d400;
+}
+
+/* HEADER *//* ================= HEADER ================= */
+.header {
+  background: #1f1f1f;
+  color: #fff;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-template-areas: "left middle invoiceDetails right";
+  padding: 25px;
+}
+
+.left { grid-area: left; }
+.middle { grid-area: middle; }
+.invoiceDetails { grid-area: invoiceDetails; }
+.right { grid-area: right; }
+
+.header h4 {
+  color: #b6d400;
+  margin-bottom: 6px;
+}
+
+.header p {
+  font-size: 13px;
+  margin: 2px 0;
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.right h1 {
+  color: #b6d400;
+  font-size: 24px;
+  letter-spacing: 1px;
+  padding-top: 5px;
+}
+
+/* TABLE */
+.table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table thead {
+  background: #b6d400;
+}
+
+.table th {
+  padding: 12px;
+  text-align: left;
+}
+
+.table td {
+  padding: 14px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.table td span {
+  display: block;
+  font-size: 12px;
+  color: #777;
+}
+
+/* BOTTOM */
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  padding: 25px;
+}
+
+.payment h4 {
+  margin-bottom: 8px;
+}
+
+.totals {
+  width: 280px;
+}
+
+.totals div {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.grand {
+  background: #b6d400;
+  padding: 10px;
+  font-weight: bold;
+}
+
+/* PRINT BUTTON */
+.actions {
+  text-align: center;
+  padding: 20px;
+}
+
+.actions button {
+  background: #1f1f1f;
+  color: #b6d400;
+  border: none;
+  padding: 12px 30px;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ================= PRINT ================= */
+@media print {
+  .actions {
+    display: none;
+  }
+
+  .page {
+    background: none;
+  }
+}
+
+/* Tablets & below */
+@media (max-width: 768px) {
+  .page {
+    padding: 10px;
+  }
+
+  .invoice {
+    max-width: 100%;
+    border: 10px solid #b6d400;
+  }
+
+  /* HEADER STACK */
+  .header {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    text-align: center;
+    padding: 20px 15px;
+  }
+
+  .header h4 {
+    font-size: 14px;
+  }
+
+  .header p {
+    font-size: 12px;
+  }
+
+  .right h1 {
+    font-size: 25px;
+    margin-top: 10px;
+  }
+
+  /* TABLE SCROLL */
+  .table {
+  width: 100%;
+  table-layout: fixed;   /* 🔥 forces columns to fit */
+  white-space: normal;   /* allow wrapping */
+}
+
+
+  .table th,
+  .table td {
+    font-size: 13px;
+    padding: 10px;
+  }
+
+  /* BOTTOM STACK */
+  .bottom {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 15px;
+  }
+
+  .totals {
+    width: 100%;
+  }
+
+  .totals div {
+    font-size: 14px;
+  }
+
+  .grand {
+    font-size: 15px;
+  }
+
+  /* BUTTON */
+  .actions button {
+    width: 100%;
+    padding: 12px;
+    font-size: 14px;
+  }
+}
+
+/* ================= SMALL PHONES ================= */
+@media (max-width: 480px) {
+  .invoice {
+    border: 6px solid #b6d400;
+  }
+
+  .right h1 {
+    font-size: 26px;
+  }
+
+  .table th,
+  .table td {
+    font-size: 12px;
+  }
+
+  .table td span {
+    font-size: 11px;
+  }
+
+  .totals div {
+    font-size: 13px;
+  }
+}
+/* ✅ MOBILE HEADER FIX (SIDE BY SIDE) */
+@media (max-width: 768px) {
+  .header {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "left middle"
+      "right right";
+    gap: 16px;
+    text-align: left;
+  }
+
+  .left {
+    grid-area: left;
+    width: 100%;
+  }
+
+  .middle {
+    grid-area: middle;
+    width: 100%;
+    text-align: right;
+  }
+
+  .right {
+    grid-area: right;
+    width: 100%;
+    margin-top: 10px;
+    text-align: center;
+  }
+}
+/* ================= SMALL PHONES ================= */
+@media (max-width: 480px) {
+  .left,
+  .middle {
+    width: 100%;
+    text-align: center;
+  }
+
+  .right {
+    margin-top: 3px;
+  }
+}
+@media (max-width: 480px) {
+  .left,
+  .middle {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.invoiceNo {
+  color: #ffffff;
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin-bottom: 6px; /* space above INVOICE */
+}
+
+/* ================= EXTRA SMALL SCREEN FIX ================= */
+@media (max-width: 360px) {
+  .invoiceNo {
+    font-size: 12px;
+    line-height: 1.3;
+    word-break: break-all;   /* 🔥 prevents cutting */
+    white-space: normal;     /* allow wrapping */
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .right h1 {
+    font-size: 18px;
+    letter-spacing: 1px;
+  }
+
+  .header {
+    padding: 14px;
+  }
+
+}
+
+
+/* ================= MOBILE TABLE FIX ================= */
+@media (max-width: 768px) {
+
+
+  .table thead,
+  .table tbody,
+  .table tr {
+    width: 100%;
+  }
+
+  .table th,
+  .table td {
+    font-size: 12px;
+    padding: 8px;
+    text-align: center;
+    white-space: normal;   /* 🔥 allow wrapping */
+  }
+
+  /* Serial number column (#) */
+  .table th:first-child,
+  .table td:first-child {
+    min-width: 40px;
+    font-weight: bold;
+  }
+
+  /* Product column */
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    min-width: 160px;
+    text-align: left;
+    word-break: break-word;
+  }
+
+  /* Rate */
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    min-width: 80px;
+  }
+
+  /* Qty */
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    min-width: 50px;
+  }
+
+  /* Total */
+  .table th:nth-child(5),
+  .table td:nth-child(5) {
+    min-width: 90px;
+    font-weight: bold;
+  }
+}
+
+/* ================= FINAL MOBILE TABLE FIX ================= */
+@media (max-width: 768px) {
+
+  .table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .table th,
+  .table td {
+    font-size: 12px;
+    padding: 8px 6px;
+    vertical-align: top;
+    white-space: normal;
+  }
+
+  /* 🔢 SERIAL NUMBER (#) — NEVER MERGE */
+  .table th:first-child,
+  .table td:first-child {
+    width: 20px;
+    min-width: 36px;
+    max-width: 36px;
+    text-align: center;
+    font-weight: 700;
+    border-right: 1px solid #ddd;
+  }
+
+  /* 📦 PRODUCT COLUMN */
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    width: auto;
+    text-align: left;
+    word-break: break-word;
+    padding-left: 10px;
+  }
+
+  /* 💰 RATE */
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    width: 80px;
+    text-align: center;
+  }
+
+  /* 🔢 QTY */
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    width: 70px;
+    text-align: center;
+  }
+
+  /* 💵 TOTAL */
+  .table th:nth-child(5),
+  .table td:nth-child(5) {
+    width: 32px;
+    text-align: center;
+    font-weight: 600;
+  }
+  .table th:nth-child(6),
+  .table td:nth-child(6) {
+    width: 75px;
+    font-weight: 300;
+  }
+}
+
+/* ================= RESPONSIVE TABLE ================= */
+@media (max-width: 768px) {
+  .table th,
+  .table td {
+    font-size: 11px;
+    padding: 6px;
+    text-align: center;
+    white-space: normal;
+  }
+
+  /* # */
+  .table th:nth-child(1),
+  .table td:nth-child(1) {
+    width: 30px;
+  }
+
+  /* Product */
+  .table th:nth-child(2),
+  .table td:nth-child(2) {
+    width: 40%;
+    text-align: left;
+  }
+
+  /* Rate */
+  .table th:nth-child(3),
+  .table td:nth-child(3) {
+    width: 70px;
+  }
+
+  /* Offer Price */
+  .table th:nth-child(4),
+  .table td:nth-child(4) {
+    width: 70px;
+    font-weight: bold;
+  }
+
+  /* Qty */
+  .table th:nth-child(5),
+  .table td:nth-child(5) {
+    width: 32px;
+  }
+
+  /* Total */
+  
+}
+
+/* ================= SMALL MOBILE (≤360px) — NO LEFT GAP ================= */
+@media (max-width: 360px) {
+
+  /* Hide table header */
+  .table thead {
+    display: none;
+  }
+
+  /* Each product block */
+  .table tr {
+    display: block;
+    padding: 10px 6px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  /* RESET ALL TD */
+  .table td {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    padding: 3px 0;
+    margin: 0;
+    font-size: 12px;
+    border: none;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  /* Labels */
+  .table td::before {
+    font-weight: 600;
+    color: #000;
+  }
+
+  /* Labels text */
+  .table td:nth-child(1)::before { content: "#"; }
+  .table td:nth-child(3)::before { content: "Rate"; }
+  .table td:nth-child(4)::before { content: "Offer Price"; }
+  .table td:nth-child(5)::before { content: "Qty"; }
+  .table td:nth-child(6)::before { content: "Total"; }
+
+  /* 🔥 PRODUCT FULL WIDTH */
+  .table td:nth-child(2) {
+    display: block;
+    width: 100%;
+    padding: 6px 0;
+    white-space: normal;
+    line-height: 1.4;
+  }
+
+  .table td:nth-child(2)::before {
+    content: "Product";
+    display: block;
+    margin-bottom: 4px;
+    font-weight: 600;
+  }
+
+  /* Numbers must stay intact */
+  .table td:nth-child(3),
+  .table td:nth-child(4),
+  .table td:nth-child(5),
+  .table td:nth-child(6) {
+    white-space: nowrap;
+  }
+
+  /* Emphasis */
+  .table td:nth-child(1),
+  .table td:nth-child(6) {
+    font-weight: 700;
+  }
+}
+
+.amountWords {
+  margin-top: 6px;
+  font-size: 13px;
+  font-style: italic;
+  color: #333;
+}
+
+/* Mobile tweak */
+@media (max-width: 480px) {
+  .amountWords {
+    font-size: 12px;
+  }
+}
+
+.header {
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+.invoiceDetails h4 {
+  color: #b6d400;
+  margin-bottom: 6px;
+}
+
+.invoiceDetails p {
+  font-size: 13px;
+  margin: 2px 0;
+}
+
+/* Mobile stack */
+@media (max-width: 768px) {
+  .header {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+}
+
+
+/* ================= MOBILE HEADER LAYOUT ================= */
+@media (max-width: 768px) {
+  .header {
+    grid-template-columns: 1fr 1fr 1fr;
+    grid-template-areas:
+      "left middle invoiceDetails"
+      "right right right";
+    text-align: left;
+    gap: 14px;
+  }
+
+  .left,
+  .middle,
+  .invoiceDetails {
+    text-align: left;
+    font-size: 12px;
+  }
+
+  .right {
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .right h1 {
+    font-size: 20px;
+  }
+}
+@media (max-width: 360px) {
+  .header {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "left"
+      "middle"
+      "invoiceDetails"
+      "right";
+  }
+
+  .left,
+  .middle,
+  .invoiceDetails {
+    text-align: left;
+  }
+
+  .right h1 {
+    font-size: 18px;
+  }
+}

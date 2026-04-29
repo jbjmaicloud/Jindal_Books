@@ -1,0 +1,215 @@
+.wrapper {
+  min-height: 100vh;
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+}
+
+.card {
+  width: 100%;
+  max-width: 1000px;
+  background: #ffffff;
+  padding: 40px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  text-align: center;
+  color: #0f172a;
+}
+
+.formGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.formGroup label {
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 6px;
+  color: #334155;
+  text-transform: capitalize;
+}
+
+.formGroup input,
+.formGroup textarea {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #cbd5e1;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.actions {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+}
+
+.saveBtn {
+  background: #09771c;
+  color: #fff;
+  padding: 12px 35px;
+  border-radius: 10px;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 15px;
+  transition: 0.3s ease;
+}
+
+.saveBtn:hover {
+  background: #09bb26;
+  transform: translateY(-2px);
+}
+
+/* ========== RESPONSIVE ========== */
+
+@media (max-width: 768px) {
+  .card {
+    padding: 25px;
+  }
+
+  .formGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    font-size: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .wrapper {
+    padding: 15px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .saveBtn {
+    width: 100%;
+  }
+}
+
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+gap:12px;
+margin-bottom:25px;
+}
+
+/* LEFT ARROW */
+
+.backArrow{
+font-size:22px;
+cursor:pointer;
+color:#1b4d6b;
+font-weight:600;
+}
+
+/* BACK BUTTON STYLE (MATCH LOW STOCK PAGE) */
+
+.backBtn{
+background:linear-gradient(135deg,#1b6b7a,#0f2c3f);
+color:white;
+border:none;
+padding:7px 18px;
+border-radius:8px;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 4px 10px rgba(0,0,0,0.15);
+transition:0.3s ease;
+}
+
+/* HOVER EFFECT */
+
+.backBtn:hover{
+transform:translateY(-1px);
+box-shadow:0 6px 14px rgba(0,0,0,0.2);
+}
+
+/* TITLE */
+
+.title{
+flex:1;
+text-align:center;
+font-size:28px;
+font-weight:600;
+color:#0f2c3f;
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:768px){
+
+.title{
+font-size:22px;
+}
+
+.backBtn{
+padding:6px 14px;
+font-size:13px;
+}
+
+.backArrow{
+font-size:20px;
+}
+
+}
+
+/* EXTRA SMALL DEVICES */
+
+@media(max-width:480px){
+
+.titleRow{
+flex-direction:column;
+align-items:center;
+gap:8px;
+}
+
+/* group arrow + back button in same row */
+
+.backArrow{
+order:1;
+font-size:18px;
+}
+
+.backBtn{
+order:1;
+padding:5px 12px;
+font-size:12px;
+}
+
+/* title goes to next row */
+
+.title{
+order:2;
+width:100%;
+text-align:center;
+font-size:18px;
+}
+
+}

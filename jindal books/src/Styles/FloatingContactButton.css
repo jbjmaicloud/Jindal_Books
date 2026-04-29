@@ -1,0 +1,185 @@
+/* ================= WRAPPER ================= */
+.floating-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+}
+
+/* ================= MAIN FLOATING BUTTON ================= */
+.floating-btn {
+  width: 50px;
+  height: 50px;
+  fill: white;
+  border-radius: 50%;
+  background: #fdc81a;
+  border: 1px solid rgba(255, 255, 255, 0.76) ;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: -5px -5px 50px 10px rgba(255, 102, 0, 0.411);
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.floating-btn:hover {
+  transform: scale(1.12);
+  box-shadow: 0 15px 32px rgba(0, 0, 0, 0.35);
+}
+
+/* ================= ICON IMAGE ================= */
+.floating-btn img,
+.icon img {
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+}
+
+/* ================= EXPANDED ICONS ================= */
+.floating-icons {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 12px;
+  animation: fadeInUp 0.35s ease;
+}
+
+/* ================= INDIVIDUAL ICON ================= */
+.icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.icon:hover {
+  
+  box-shadow: -5px -5px 50px 10px rgba(226, 225, 224, 0.308);
+  transform: translateY(-5px) scale(1.05);
+}
+
+/* ================= COLORS ================= */
+.whatsapp {
+  background: #25d366;
+   cursor: pointer;
+}
+
+.email {
+  background: #ecd7d7;
+}
+
+.close {
+  background: #fcd9d1;
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ================= TABLETS ================= */
+@media (max-width: 1024px) {
+  .floating-wrapper {
+    bottom: 20px;
+    right: 20px;
+  }
+
+  .floating-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .icon {
+    width: 46px;
+    height: 46px;
+  }
+
+  .floating-btn img,
+  .icon img {
+    width: 21px;
+    height: 21px;
+  }
+}
+
+/* ================= SMALL TABLETS / LARGE MOBILES ================= */
+@media (max-width: 768px) {
+  .floating-wrapper {
+    bottom: 18px;
+    right: 18px;
+  }
+
+  .floating-btn {
+    width: 54px;
+    height: 54px;
+  }
+
+  .icon {
+    width: 44px;
+    height: 44px;
+  }
+
+  .floating-btn img,
+  .icon img {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+/* ================= MOBILE ================= */
+@media (max-width: 480px) {
+  .floating-wrapper {
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .floating-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .floating-btn img,
+  .icon img {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+/* ================= VERY SMALL DEVICES ================= */
+@media (max-width: 360px) {
+  .floating-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .floating-btn img,
+  .icon img {
+    width: 18px;
+    height: 18px;
+  }
+}
+.floating-btn img {
+  filter: brightness(0) invert(1);
+}

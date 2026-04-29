@@ -1,0 +1,655 @@
+/* ================= PAGE WRAPPER ================= */
+
+.container{
+max-width:1280px;
+margin:auto;
+padding:40px 20px;
+font-family:'Inter',sans-serif;
+font-size:15px;
+line-height:1.6;
+}
+
+/* ================= MAIN LAYOUT ================= */
+
+.wrapper{
+display:grid;
+grid-template-columns:420px 1fr;
+gap:50px;
+}
+
+/* ================= LEFT IMAGE ================= */
+
+.imageBox{
+background:#fff;
+padding:20px;
+border-radius:16px;
+box-shadow:0 8px 30px rgba(0,0,0,0.08);
+display:flex;
+align-items:center;
+justify-content:center;
+}
+
+.imageBox img{
+width:100%;
+max-width:400px;
+object-fit:contain;
+border-radius:12px;
+}
+
+/* ================= RIGHT PANEL ================= */
+
+.details{
+position:sticky;
+top:110px;
+height:fit-content;
+display:flex;
+flex-direction:column;
+gap:20px;
+}
+
+/* ================= TITLE ================= */
+
+.title{
+font-size:23px;
+font-weight:400;
+line-height:1.4;
+font-family:'Bricolage Grotesque',serif;
+}
+
+/* ================= PRICE ================= */
+
+.priceRow{
+display:flex;
+align-items:center;
+gap:14px;
+flex-wrap:wrap;
+}
+
+.price{
+font-size:30px;
+font-weight:bold;
+color:#000;
+font-family:'Bricolage Grotesque',serif;
+}
+
+.mrp{
+font-size:18px;
+text-decoration:line-through;
+color:#999;
+}
+
+.discount{
+background:#e8f5e9;
+color:#2e7d32;
+padding:4px 10px;
+border-radius:8px;
+font-size:14px;
+font-weight:600;
+}
+
+/* ================= INFO ================= */
+
+.info{
+font-size:15px;
+color:#333;
+}
+
+/* ================= BUTTON GROUP ================= */
+
+
+/* ================= ADD TO CART ================= */
+
+.cartBtn{
+flex:1;
+background:linear-gradient(190deg,#fab907,#ff5e00);
+border:none;
+color:white;
+font-weight:600;
+padding:14px;
+border-radius:50px;
+cursor:pointer;
+transition:.25s ease;
+height:40px;
+}
+
+.cartBtn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 18px rgba(243,121,28,.66);
+}
+
+/* ================= BUY NOW ================= */
+
+.buyBtn{
+flex:1;
+background:linear-gradient(100deg,#ff5e00,#f07c10);
+border:none;
+color:white;
+font-weight:600;
+padding:14px;
+border-radius:50px;
+cursor:pointer;
+transition:.25s ease;
+height:40px;
+}
+
+.buyBtn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 18px rgba(229,57,53,.35);
+}
+
+/* ================= QTY SELECTOR ================= */
+
+.qtySmall{
+flex:1;
+height:40px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+border:1px solid #ff9100;
+border-radius:50px;
+background:white;
+overflow:hidden;
+}
+
+.qtySmall button:first-child{
+flex:1;
+height:100%;
+border:none;
+background:#fafafa;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+.qtySmall span{
+flex:2;
+text-align:center;
+font-size:16px;
+font-weight:600;
+}
+
+.qtySmall button:last-child{
+flex:1;
+height:100%;
+border:none;
+background:#fafafa;
+font-size:18px;
+font-weight:600;
+cursor:pointer;
+}
+
+.qtySmall button:hover{
+background:#fff3e0;
+}
+
+/* ================= LARGE DESKTOP ================= */
+
+@media(min-width:1400px){
+
+.wrapper{
+grid-template-columns:480px 1fr;
+gap:60px;
+}
+
+.title{
+font-size:28px;
+}
+
+.price{
+font-size:34px;
+}
+
+}
+
+/* ================= LAPTOP ================= */
+
+@media(max-width:1200px){
+
+.container{
+padding:30px 16px;
+}
+
+.wrapper{
+grid-template-columns:380px 1fr;
+gap:40px;
+}
+
+.title{
+font-size:22px;
+}
+
+.price{
+font-size:28px;
+}
+
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:900px){
+
+.wrapper{
+grid-template-columns:1fr;
+gap:30px;
+}
+
+/* remove sticky behavior */
+
+.details{
+position:relative;
+top:auto;
+}
+
+/* center image */
+
+.imageBox img{
+max-width:420px;
+margin:auto;
+}
+
+/* buttons responsive */
+
+.buttons{
+flex-direction:row;
+flex-wrap:wrap;
+}
+
+.cartBtn,
+.buyBtn,
+.qtySmall{
+flex:1;
+min-width:48%;
+}
+
+}
+
+/* ================= SMALL TABLET ================= */
+
+@media(max-width:768px){
+
+.container{
+padding:20px 14px;
+}
+
+.title{
+font-size:20px;
+line-height:1.5;
+}
+
+.price{
+font-size:26px;
+}
+
+.buttons{
+flex-wrap:wrap;
+gap:12px;
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+.imageBox{
+padding:12px;
+border-radius:12px;
+}
+
+.editBtn{
+width:100%;
+padding:10px;
+font-size:15px;
+}
+
+.title{
+font-size:18px;
+}
+
+.price{
+font-size:24px;
+}
+
+.mrp{
+font-size:14px;
+}
+
+.discount{
+font-size:12px;
+padding:2px 6px;
+}
+
+.buttons{
+flex-direction:column;
+gap:10px;
+}
+
+.cartBtn,
+.buyBtn{
+width:100%;
+padding:10px;
+font-size:15px;
+}
+
+/* qty matches button height */
+
+.qtySmall{
+width:100%;
+height:48px;
+padding:4px;
+}
+
+}
+
+/* ================= EXTRA SMALL MOBILE ================= */
+
+@media(max-width:400px){
+
+.container{
+padding:16px 10px;
+}
+
+.title{
+font-size:16px;
+}
+
+.price{
+font-size:22px;
+}
+
+}
+
+/* ================= MOBILE STRUCTURE FIX ================= */
+
+@media(max-width:900px){
+
+.wrapper{
+display:flex;
+flex-direction:column;
+}
+
+.imageBox{
+order:1;
+width:100%;
+}
+
+.details{
+order:2;
+width:100%;
+}
+
+.title{
+width:100%;
+font-size:20px;
+line-height:1.5;
+margin-top:10px;
+}
+
+.imageBox img{
+max-width:100%;
+margin:auto;
+display:block;
+}
+
+.buttons{
+flex-direction:column;
+gap:12px;
+}
+.editBtn{
+flex:1;
+min-width:48%;
+}
+
+.cartBtn,
+.buyBtn,
+.qtySmall{
+width:100%;
+}
+
+}
+
+/* ================= EDIT BUTTON (ADMIN) ================= */
+
+.editBtn{
+flex:1;
+ background: linear-gradient(90deg,#ffc400,#ff5722);
+border:none;
+color:white;
+font-weight:600;
+padding:14px;
+border-radius:50px;
+cursor:pointer;
+transition:.25s ease;
+height:40px;
+}
+
+.editBtn:hover{
+transform:translateY(-2px);
+box-shadow:0 6px 18px #ff5722;
+}
+
+/* ================= OUT OF STOCK BUTTON ================= */
+
+.outOfStock {
+  width: 100%;
+  max-width: 220px;
+
+  background: #e0e0e0;
+  color: #666;
+
+  border: none;
+  border-radius: 8px;
+
+  padding: 12px 18px;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: not-allowed;
+
+  text-align: center;
+
+  transition: 0.3s ease;
+}
+
+/* TABLET */
+@media (max-width: 992px) {
+  .outOfStock {
+    max-width: 200px;
+    font-size: 15px;
+    padding: 11px 16px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .outOfStock {
+    width: 100%;
+    max-width: 100%;
+
+    font-size: 14px;
+    padding: 10px 14px;
+  }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 480px) {
+  .outOfStock {
+    font-size: 13px;
+    padding: 9px 12px;
+  }
+}
+
+/* ================= BUTTON WRAPPER ================= */
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:10px;
+}
+
+/* ================= ADD TO CART BUTTON ================= */
+
+.cartBtn{
+  flex:1;
+  min-width:140px;
+  height:44px;
+
+  background:linear-gradient(90deg,#ffc400,#ff5722);
+  color:white;
+
+  border:none;
+  border-radius:30px;
+
+  font-size:15px;
+  font-weight:600;
+
+  cursor:pointer;
+  transition:0.25s ease;
+}
+
+.cartBtn:hover{
+  transform:translateY(-1px);
+}
+
+/* ================= OUT OF STOCK BUTTON ================= */
+
+.outOfStock{
+  flex:1;
+  min-width:140px;
+  height:44px;
+
+  background:#eb0a0a;
+  color:white;
+
+  border:none;
+  border-radius:30px;
+
+  font-size:15px;
+  font-weight:600;
+
+  cursor:not-allowed;
+  opacity:.9;
+}
+
+/* ================= BUY NOW BUTTON ================= */
+
+.buyBtn{
+  flex:1;
+  min-width:140px;
+  height:44px;
+
+  background:#fff;
+  color:#ff5722;
+
+  border:2px solid #ff5722;
+  border-radius:30px;
+
+  font-size:15px;
+  font-weight:600;
+
+  cursor:pointer;
+  transition:.25s ease;
+}
+
+.buyBtn:hover{
+  background:#ff5722;
+  color:white;
+}
+
+/* ================= QTY CONTROL ================= */
+
+.qtySmall{
+  flex:1;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+
+  height:44px;
+  padding:0 12px;
+
+  border:2px solid #ff6d00;
+  border-radius:30px;
+
+  background:white;
+}
+
+.qtySmall button{
+  border:none;
+  background:none;
+
+  font-size:18px;
+  font-weight:700;
+
+  color:#ff6d00;
+  cursor:pointer;
+}
+
+.qtySmall span{
+  font-size:15px;
+  font-weight:600;
+}
+
+/* ================= LOW STOCK MESSAGE ================= */
+
+.lowStock{
+  width:100%;
+
+  font-size:14px;
+  font-weight:600;
+
+  color:#b45309;
+
+  margin-bottom:4px;
+}
+
+/* ================= TABLET ================= */
+
+@media(max-width:992px){
+
+.cartBtn,
+.outOfStock,
+.buyBtn,
+.qtySmall{
+  height:40px;
+  font-size:14px;
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media(max-width:600px){
+
+.buttons{
+  flex-direction:column;
+}
+
+.cartBtn,
+.outOfStock,
+.buyBtn,
+.qtySmall{
+  width:100%;
+  height:42px;
+}
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:400px){
+
+.cartBtn,
+.outOfStock,
+.buyBtn{
+  font-size:13px;
+  height:40px;
+}
+
+.qtySmall span{
+  font-size:13px;
+}
+
+}

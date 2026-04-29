@@ -1,0 +1,34 @@
+/* ================= APP WRAPPER ================= */
+
+.app {
+  width: 100%;
+  min-height: calc(100vh - 80px); /* space after navbar */
+  padding: 40px 60px;
+  background-color: #ffffff;
+}
+
+/* PAGE HEADING */
+.app h1 {
+  font-size: 32px;
+  font-weight: 700;
+  color: #111;
+  margin-bottom: 10px;
+}
+
+/* SUBTEXT */
+.app p {
+  font-size: 16px;
+  color: #666;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 768px) {
+  .app {
+    padding: 20px;
+  }
+
+  .app h1 {
+    font-size: 26px;
+  }
+}

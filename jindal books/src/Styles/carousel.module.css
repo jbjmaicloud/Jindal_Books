@@ -1,0 +1,186 @@
+/* ===================== MARQUEE ===================== */
+.marquee {
+  background: #031925;
+  color: #fff;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.marquee p {
+  display: inline-block;
+  padding-left: 100%;
+  animation: scroll 18s linear infinite;
+  font-size: 14px;
+}
+
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-100%); }
+}
+
+
+/* ===================== CAROUSEL ===================== */
+.carousel {
+  position: relative;
+  overflow: hidden;
+  min-height: 400px;
+}
+
+.slider {
+  display: flex;
+}
+
+.slide {
+  min-width: 100%;
+  padding: 70px 0;
+  color: #fff;
+}
+
+
+/* ===================== CONTAINER ===================== */
+.container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: center;
+  gap: 20px;
+}
+
+
+/* ===================== LEFT ===================== */
+.left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.left h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.left ul {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 20px;
+    font-family: 'Sorts Mill Goudy', serif;
+}
+
+.left li {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+
+/* ===================== BUTTON ===================== */
+.btn {
+  background: #02032b;
+  color: #fff;
+  border: none;
+  padding: 12px 28px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: 'Bricolage Grotesque', serif;
+}
+
+.btn:hover {
+  background: #0a0f5c;
+}
+
+
+/* ===================== RIGHT ===================== */
+.right {
+  display: flex;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.right img {
+  width: 150px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0,0,0,.35);
+  transition: 0.3s;
+}
+
+.right img:hover {
+  transform: scale(1.05);
+}
+
+
+/* ===================== DOTS ===================== */
+.dots {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.dots span {
+  height: 8px;
+  width: 8px;
+  background: #fff;
+  opacity: 0.5;
+  border-radius: 50%;
+  margin: 0 6px;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.dots span.active {
+  background: #193d6b;
+  opacity: 1;
+  transform: scale(1.3);
+}
+
+
+/* ===================== MOBILE ===================== */
+@media (max-width: 768px) {
+
+  .carousel {
+    min-height: 700px;
+  }
+
+  .slide {
+    padding: 50px 0;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .left {
+    align-items: center;
+  }
+
+  .left h1 {
+    font-size: 26px;
+  }
+
+  .left li {
+    font-size: 14px;
+  }
+
+  .right {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    justify-items: center;
+    margin-top: 20px;
+  }
+
+  .right img {
+    width: 160px;
+    height: 220px;
+  }
+
+  .threeImages img:nth-child(3) {
+    grid-column: 1 / -1;
+  }
+}

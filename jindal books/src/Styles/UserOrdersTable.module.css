@@ -1,0 +1,332 @@
+/* ===== PAGE WRAPPER ===== */
+
+.wrapper{
+padding:40px 70px;
+background:#f4f6f9;
+min-height:100vh;
+}
+
+
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+margin-bottom:30px;
+}
+
+
+/* ===== TITLE ===== */
+
+.title{
+font-size:28px;
+font-weight:700;
+text-align:center;
+color:#111827;
+}
+
+
+/* ===== LEFT CONTROLS (BACK BUTTON + ARROW) ===== */
+
+.leftControls{
+position:absolute;
+left:0;
+display:flex;
+align-items:center;
+gap:10px;
+}
+
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+background:linear-gradient(
+90deg,
+#3eb0c7,
+#093752
+);
+color:white;
+border:none;
+border-radius:10px;
+padding:8px 18px;
+font-size:14px;
+cursor:pointer;
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+transition:0.2s;
+}
+
+.backBtn:hover{
+transform:translateY(-1px);
+}
+
+
+/* ===== ARROW ===== */
+
+.backArrow{
+font-size:22px;
+cursor:pointer;
+color:#093752;
+transition:0.2s;
+}
+
+.backArrow:hover{
+transform:translateX(-2px);
+}
+
+
+/* ===== TABLE ===== */
+
+.table{
+width:100%;
+border-collapse:collapse;
+background:#ffffff;
+border-radius:10px;
+overflow:hidden;
+box-shadow:0 6px 20px rgba(0,0,0,0.12);
+}
+
+
+/* ===== HEADER ===== */
+
+.table thead{
+background:linear-gradient(
+90deg,
+#021c3a,
+#063b6f,
+#1e64a5,
+#75ade6
+);
+color:white;
+}
+
+.table th{
+padding:14px;
+font-size:14px;
+font-weight:600;
+text-align:left;
+letter-spacing:0.3px;
+}
+
+
+/* ===== ROWS ===== */
+
+.table td{
+padding:14px;
+border-bottom:1px solid #e8edf3;
+font-size:14px;
+color:#333;
+vertical-align:top;
+}
+
+.table tbody tr:nth-child(even){
+background:#f8fbff;
+}
+
+.table tbody tr:hover{
+background:#eaf3ff;
+transition:0.2s;
+}
+
+
+/* ===== PRODUCT MULTI LINE ===== */
+
+.table td div{
+line-height:1.6;
+}
+
+
+/* ===== BUTTON ===== */
+
+.viewBtn{
+padding:6px 14px;
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+color:white;
+border:none;
+border-radius:6px;
+font-size:13px;
+cursor:pointer;
+transition:0.2s;
+}
+
+.viewBtn:hover{
+background: linear-gradient(
+  90deg,
+  #86c3cf,
+  #154764
+  );
+transform:translateY(-1px);
+}
+
+
+/* =========================
+TABLET
+========================= */
+
+@media(max-width:900px){
+
+.wrapper{
+padding:40px 30px;
+}
+
+.title{
+font-size:24px;
+}
+
+.table th,
+.table td{
+font-size:13px;
+padding:12px;
+}
+
+.backBtn{
+padding:7px 16px;
+font-size:13px;
+}
+
+}
+
+
+/* =========================
+MOBILE TABLE SCROLL
+========================= */
+
+@media(max-width:768px){
+
+.table{
+min-width:650px;
+}
+
+.titleRow{
+flex-direction:column;
+align-items:center;
+gap:6px;
+}
+
+.leftControls{
+position:static;
+display:flex;
+justify-content:center;
+gap:8px;
+}
+
+.backArrow{
+font-size:18px;
+}
+
+.backBtn{
+padding:6px 14px;
+font-size:13px;
+}
+
+.title{
+font-size:22px;
+}
+
+}
+
+
+/* =========================
+SMALL MOBILE → CARD STYLE
+========================= */
+
+@media(max-width:500px){
+
+.wrapper{
+padding:30px 16px;
+}
+
+/* TABLE → CARD */
+
+.table{
+display:block;
+min-width:100%;
+background:transparent;
+box-shadow:none;
+}
+
+.table thead{
+display:none;
+}
+
+.table tbody{
+display:block;
+}
+
+/* CARD */
+
+.table tr{
+display:block;
+margin-bottom:18px;
+background:white;
+border-radius:12px;
+padding:16px;
+box-shadow:0 6px 18px rgba(0,0,0,0.1);
+}
+
+/* CARD ROW */
+
+.table td{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+padding:8px 0;
+border:none;
+font-size:13px;
+gap:10px;
+flex-wrap:wrap;
+}
+
+/* LABEL */
+
+.table td::before{
+content:attr(data-label);
+font-weight:600;
+color:#374151;
+min-width:95px;
+}
+
+/* PRODUCT MULTI LINES */
+
+.table td div{
+width:100%;
+line-height:1.5;
+}
+
+/* BUTTONS */
+
+.viewBtn{
+width:110px;
+font-size:12px;
+padding:6px 10px;
+}
+
+}
+
+
+/* =========================
+EXTRA SMALL DEVICES
+========================= */
+
+@media(max-width:360px){
+
+.title{
+font-size:20px;
+}
+
+.backBtn{
+padding:5px 12px;
+font-size:12px;
+}
+
+.viewBtn{
+width:100px;
+font-size:11px;
+}
+
+}

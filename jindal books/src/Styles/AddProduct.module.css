@@ -1,0 +1,486 @@
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+}
+
+.error {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+}
+/* ================= WRAPPER ================= */
+
+.wrapper{
+display:flex;
+flex-direction:column;
+align-items:center;   /* center horizontally */
+justify-content:center;
+
+padding:70px;
+width:100%;
+box-sizing:border-box;
+}
+/* ================= CARD ================= */
+
+.card {
+  width: 100%;
+  max-width: 1100px;
+
+  background: #ffffff;
+
+  padding: 50px;
+margin-top: 25px;
+  border-radius: 18px;
+
+  border: 1px solid #e5e7eb;
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.08),
+  0 4px 10px rgba(0,0,0,0.04);
+
+  transition: 0.3s ease;
+}
+
+.card:hover{
+  transform: translateY(-2px);
+  box-shadow:
+  0 15px 40px rgba(0,0,0,0.12),
+  0 6px 15px rgba(0,0,0,0.05);
+}
+/* ================= TITLE ================= */
+
+.title {
+  text-align: center;
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 35px;
+
+  color:#0b0333;
+
+  letter-spacing:0.5px;
+}
+
+/* ================= TYPE BUTTONS ================= */
+
+.typeSelector {
+  display: flex;
+  gap: 25px;
+  justify-content: center;
+  margin-bottom: 35px;
+}
+
+.primaryBtn,
+.secondaryBtn {
+  flex: 1;
+  max-width: 300px;
+  padding: 16px;
+  border-radius: 12px;
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.primaryBtn {
+
+ background:linear-gradient(
+90deg,
+#021c3a,
+#063b6f,
+#0c63b3,
+#1f8fff
+);
+
+  color: white;
+
+  box-shadow: 0 6px 14px rgba(11,3,51,0.25);
+
+}
+
+.primaryBtn:hover {
+  background: #0c63b3;
+  transform: translateY(-2px);
+}
+
+.secondaryBtn {
+   background:linear-gradient(
+90deg,
+#021c3a,
+#063b6f,
+#0c63b3,
+#1f8fff
+);
+  color: #ffffff;
+}
+
+.secondaryBtn:hover {
+  background: #0c63b3;
+  transform: translateY(-2px);
+}
+.primaryBtn:hover,
+.secondaryBtn:hover{
+
+  transform: translateY(-3px);
+
+  box-shadow:
+  0 10px 25px rgba(0,0,0,0.18);
+
+}
+
+/* ================= FORM ================= */
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 20px;
+}
+
+.form input {
+  padding: 13px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.form input:focus {
+  border-color: #0b0333;
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(11, 3, 51, 0.1);
+}
+
+/* ================= CHECKBOX ================= */
+
+.checkbox {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* ================= SUBMIT BUTTON ================= */
+
+.form button {
+  grid-column: span 2;
+  padding: 15px;
+  background: #07911e;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form button:hover {
+  background: #21c93d;
+  transform: translateY(-2px);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 992px) {
+  .card {
+    padding: 30px;
+  }
+
+  .form {
+    gap: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .wrapper {
+    padding: 40px 15px;
+  }
+
+  .typeSelector {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .primaryBtn,
+  .secondaryBtn {
+    width: 100%;
+    max-width: none;
+  }
+
+  .form {
+    grid-template-columns: 1fr;
+  }
+
+  .form button,
+  .checkbox {
+    grid-column: span 1;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 22px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+
+  .form input {
+    font-size: 13px;
+  }
+}
+
+
+/* ===== TITLE ROW ===== */
+
+.titleRow{
+display:flex;
+align-items:center;
+justify-content:center;
+position:relative;
+
+margin-bottom:15px;   /* reduced gap below title */
+}
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+
+position:absolute;
+left:60px;
+
+background: linear-gradient(
+  90deg,
+  #3eb0c7,
+  #093752
+  );
+
+color:white;
+
+border:none;
+border-radius:10px;
+
+padding:10px 20px;   /* bigger button */
+
+font-size:16px;
+font-weight:500;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+
+transition:0.25s;
+
+}
+
+.backBtn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.18);
+
+}
+
+/* ===== BACK ARROW ===== */
+
+.backArrow{
+
+position:absolute;
+left:25px;
+
+font-size:22px;
+
+cursor:pointer;
+
+color:#1d4ed8;
+
+transition:0.2s;
+
+}
+
+.backArrow:hover{
+transform:translateX(-3px);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.titleRow{
+flex-direction:column;
+gap:6px;              /* small gap between title and button */
+margin-top:5px;       /* reduce top spacing */
+}
+
+.backBtn{
+
+position:static;
+
+padding:6px 14px;
+
+font-size:13px;
+
+}
+
+.backArrow{
+
+position:static;
+
+font-size:18px;
+
+margin-right:5px;
+
+}
+
+}
+/* ===== MOBILE GAP FIX ===== */
+
+@media(max-width:768px){
+
+.title{
+margin-bottom:6px;   /* reduce space below title */
+}
+
+.titleRow{
+gap:4px;             /* small gap between arrow & button */
+margin-bottom:6px;   /* reduce extra spacing */
+}
+
+.backBtn{
+margin-top:0;
+}
+
+.backArrow{
+margin-bottom:0;
+}
+
+}
+
+/* ===== BACK BUTTON ROW ===== */
+
+.titleRow{
+
+display:flex;
+align-items:center;
+position:relative;
+
+width:100%;
+margin-bottom:10px;
+
+}
+
+/* ===== BACK BUTTON ===== */
+
+.backBtn{
+
+background:linear-gradient(
+90deg,
+#3eb0c7,
+#093752
+);
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+padding:10px 22px;
+
+font-size:16px;
+
+font-weight:500;
+
+cursor:pointer;
+
+box-shadow:0 4px 12px rgba(0,0,0,0.15);
+
+transition:0.25s;
+
+
+}
+
+.backBtn:hover{
+
+transform:translateY(-2px);
+
+box-shadow:0 10px 20px rgba(0,0,0,0.18);
+
+}
+
+/* ===== ARROW ===== */
+
+.backArrow{
+
+position:absolute;
+
+left:19px;      /* reduced from bigger value */
+
+font-size:30px;
+
+cursor:pointer;
+
+color:#093752;
+
+}
+
+.backBtn{
+
+margin-left:2px;   /* reduce gap */
+
+padding:10px 25px;
+
+}
+
+.backArrow:hover{
+transform:translateX(-3px);
+}
+
+/* ===== MOBILE ===== */
+
+@media(max-width:768px){
+
+.titleRow{
+
+justify-content:center;
+margin-bottom:12px;
+
+}
+
+.backBtn{
+
+padding:7px 16px;
+font-size:13px;
+
+margin-left:0;
+
+}
+
+.backArrow{
+
+position:static;
+margin-right:6px;
+
+}
+
+}
+@media(max-width:768px){
+
+.wrapper{
+padding:20px;
+}
+
+.backArrow{
+position:static;
+margin-right:4px;   /* smaller gap */
+}
+
+.backBtn{
+margin-left:0;
+padding:6px 14px;
+font-size:13px;
+}
+
+}

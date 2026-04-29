@@ -1,0 +1,212 @@
+/* ===== MAIN LAYOUT ===== */
+.wrapper{
+  display:flex;
+  gap:30px;
+  padding:40px 30px;
+  background:#f5f7fb;
+  min-height:100vh;
+}
+
+/* ===== LEFT SECTION (ZONES) ===== */
+.leftSection{
+  flex:2;
+}
+
+/* TITLE */
+.zoneTitle{
+  font-size:22px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+/* GRID (2 PER ROW) */
+.zoneGrid{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:20px;
+}
+
+/* CARD */
+.zoneCard{
+  background:#ffffff;
+  border:1px solid #e5e7eb;
+  border-radius:10px;
+  padding:16px;
+
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+
+  box-shadow:0 6px 18px rgba(0,0,0,0.06);
+}
+
+/* ADDRESS */
+.zoneAddress{
+  font-size:14px;
+  color:#333;
+  line-height:1.5;
+}
+
+/* PRICE */
+.zoneCharge{
+  font-size:16px;
+  font-weight:600;
+  color:#041736;
+}
+
+/* ===== RIGHT SECTION (FORM) ===== */
+.rightSection{
+  flex:1;
+}
+
+/* FORM CARD */
+.card{
+  background:#ffffff;
+  border-radius:12px;
+  padding:25px 22px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* TITLE */
+.title{
+  text-align:center;
+  font-size:20px;
+  font-weight:600;
+  margin-bottom:20px;
+}
+
+/* INPUT GROUP */
+.inputGroup{
+  display:flex;
+  flex-direction:column;
+  margin-bottom:14px;
+}
+
+.inputGroup label{
+  font-size:13px;
+  margin-bottom:4px;
+}
+
+.inputGroup input{
+  padding:9px 10px;
+  border:1px solid #d1d5db;
+  border-radius:6px;
+  font-size:14px;
+}
+
+.inputGroup input:focus{
+  outline:none;
+  border-color:#041736;
+}
+
+/* BUTTON */
+.button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:6px;
+  background:#041736;
+  color:white;
+  font-size:14px;
+  cursor:pointer;
+  margin-top:8px;
+}
+
+.button:hover{
+  background:#062c53;
+}
+
+/* ===== TABLET ===== */
+@media (max-width:900px){
+
+.wrapper{
+  flex-direction:column;
+}
+
+/* zones full width */
+.zoneGrid{
+  grid-template-columns:repeat(2, 1fr);
+}
+
+/* form below */
+.rightSection{
+  width:100%;
+}
+
+}
+
+/* ===== MOBILE ===== */
+@media (max-width:600px){
+
+.zoneGrid{
+  grid-template-columns:1fr;
+}
+
+.zoneCard{
+  flex-direction:column;
+  gap:10px;
+}
+
+.zoneCharge{
+  align-self:flex-end;
+}
+
+}
+
+/* RIGHT SIDE INSIDE CARD */
+.zoneRight{
+  display:flex;
+  flex-direction:column;
+  align-items:flex-end;
+  gap:6px;
+}
+
+/* GREEN PRICE BOX */
+.zoneCharge{
+  background:#e6f7ec;
+  color:#15803d;
+  padding:6px 10px;
+  border-radius:6px;
+  font-weight:600;
+  font-size:14px;
+}
+
+/* INPUT */
+.priceInput{
+  width:80px;
+  padding:5px;
+  border:1px solid #ccc;
+  border-radius:5px;
+  font-size:14px;
+}
+
+/* BUTTONS */
+.editBtn{
+  background:#062c53;
+  color:white;
+  border:none;
+  padding:4px 10px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.saveBtn{
+  background:#16a34a;
+  color:white;
+  border:none;
+  padding:4px 10px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+}
+
+.cancelBtn{
+  background:#dc2626;
+  color:white;
+  border:none;
+  padding:4px 10px;
+  border-radius:5px;
+  cursor:pointer;
+  font-size:12px;
+}

@@ -1,0 +1,200 @@
+/* ================= ADMIN LANDING SECTION ================= */
+
+.adminLanding {
+
+  width: 100%;
+  height: 60vh;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  /* PARALLAX EFFECT */
+  background-attachment: fixed;
+
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+}
+
+/* ================= DARK OVERLAY ================= */
+
+.adminOverlay {
+
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0,0,0,0.55);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+  padding: 40px;
+
+}
+
+/* ================= CONTENT ================= */
+
+.adminContent {
+
+  max-width: 750px;
+  color: #ffffff;
+
+}
+
+/* ================= TITLE ================= */
+
+.adminTitle {
+
+  font-size: 52px;
+  font-weight: 700;
+
+  margin-bottom: 20px;
+
+}
+
+/* ================= DESCRIPTION ================= */
+
+.adminDesc {
+
+  font-size: 18px;
+  line-height: 1.7;
+
+  margin-bottom: 35px;
+
+  color: #e5e7eb;
+
+}
+
+/* ================= BUTTON ================= */
+
+.dashboardBtn {
+
+  padding: 14px 34px;
+
+  background: linear-gradient(90deg,#ffc400,#ff5722);
+
+  border: none;
+  border-radius: 10px;
+
+  color: #ffffff;
+
+  font-size: 16px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.3s ease;
+
+}
+
+.dashboardBtn:hover {
+
+  transform: translateY(-3px);
+
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+
+}
+
+/* ================= LARGE LAPTOP ================= */
+
+@media (max-width:1200px){
+
+.adminTitle{
+font-size:44px;
+}
+
+.adminDesc{
+font-size:17px;
+}
+
+}
+
+/* ================= TABLET ================= */
+
+@media (max-width:992px){
+
+.adminLanding{
+height:50vh;
+}
+
+.adminTitle{
+font-size:38px;
+}
+
+.adminDesc{
+font-size:16px;
+}
+
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width:768px){
+
+.adminLanding{
+height:50vh;
+background-attachment:scroll;
+}
+
+.adminOverlay{
+padding:30px;
+}
+
+.adminTitle{
+font-size:32px;
+}
+
+.adminDesc{
+font-size:15px;
+}
+
+.dashboardBtn{
+padding:12px 26px;
+font-size:14px;
+}
+
+}
+
+/* ================= SMALL MOBILE ================= */
+
+@media (max-width:480px){
+
+.adminLanding{
+height:50vh;
+}
+
+.adminTitle{
+font-size:26px;
+}
+
+.adminDesc{
+font-size:14px;
+line-height:1.6;
+}
+
+.dashboardBtn{
+width:100%;
+max-width:220px;
+}
+
+}
+
+/* ================= EXTRA SMALL ================= */
+
+@media (max-width:360px){
+
+.adminTitle{
+font-size:22px;
+}
+
+.adminDesc{
+font-size:13px;
+}
+
+}
